@@ -22,7 +22,7 @@
 **Edge cases**
 
 - If people toggle quickly back and forth, send only the final state to the server.
-- Toggles with legal effect (consent) need confirmation, not just a switch.
+- Toggles with legal effect (consent) need a separate confirmation step.
 
 ## Files
 

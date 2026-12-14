@@ -23,7 +23,7 @@
 
 - Leading zeros are dropped.
 - Pasted 'Rp 1.500.000,00' keeps the digits before the comma.
-- Max is the balance minus any fee, not the raw balance.
+- Max is the balance after any fee.
 
 ## Files
 

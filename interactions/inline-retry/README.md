@@ -21,8 +21,8 @@
 
 **Edge cases**
 
-- Cached data exists: show it with 'Last updated 10:42' and a small retry, instead of an error.
-- Several sections fail at once: it is probably the connection, so show one banner instead of five errors.
+- Cached data exists: show it with 'Last updated 10:42' and a small retry.
+- Several sections fail at once: it is probably the connection. Show one banner for all of them.
 - Very fast failures: keep the spinner for at least 400ms so people see that a retry happened.
 
 ## Files

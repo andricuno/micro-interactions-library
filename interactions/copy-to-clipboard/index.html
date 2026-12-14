@@ -35,7 +35,7 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Trigger</dt><dd>Tapping the copy icon.</dd>
 <dt>Rules</dt><dd><ul><li>The icon changes to a check, and a small 'Copied' label appears.</li><li>Both go back to normal after 1.5s.</li><li>Copy the raw value without spaces or formatting.</li></ul></dd>
 <dt>Feedback</dt><dd>The icon changes shape and a small label appears next to the button.</dd>
-<dt>Edge cases</dt><dd><ul><li>If the browser blocks copying, show 'Select and copy' and highlight the text.</li><li>Repeated taps restart the 1.5s timer instead of stacking labels.</li></ul></dd>
+<dt>Edge cases</dt><dd><ul><li>If the browser blocks copying, show 'Select and copy' and highlight the text.</li><li>Repeated taps only restart the 1.5s timer, so just one label shows.</li></ul></dd>
 <dt>Timing</dt><dd><code>--dur-fast for swap, 1.5s hold</code></dd>
 <dt>Accessibility</dt><dd>Essential. Tip uses role=status so screen readers hear 'Copied'.</dd>
 </dl>

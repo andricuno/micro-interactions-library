@@ -13,7 +13,7 @@
 
 **Rules**
 
-1. Save 1s after typing stops and when people leave the field, not on every keystroke.
+1. Save 1s after typing stops and when people leave the field.
 2. The status goes Saving…, then Saved with a check, and after 2s settles into a quiet 'Saved at 14:02'.
 3. Show Saving… only if the save takes longer than about 300ms, so fast saves don't flicker.
 4. Typing is never blocked while a save runs. Changes made during a save trigger one more save after it.

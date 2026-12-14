@@ -9,7 +9,7 @@
 - **Trigger:** Tapping a field or button that opens a list of choices.
 - **Feedback:** Sheet rises from the edge it belongs to; the page dims behind it.
 - **Timing:** `Enter --dur-slow --ease-out, exit --dur-base --ease-in`
-- **Accessibility:** Essential. Under reduced motion it fades in instead of sliding.
+- **Accessibility:** Essential. Under reduced motion it simply fades in.
 
 **Rules**
 

@@ -15,12 +15,12 @@
 
 1. Wait 300ms before showing the skeleton.
 2. The skeleton matches the real layout, with the same rows and sizes.
-3. The real content fades in over the skeleton instead of jumping in.
+3. The real content fades in over the skeleton.
 
 **Edge cases**
 
-- If loading fails, replace the skeleton with an error and a Retry button, never an endless pulse.
-- If there is nothing to show, show the empty state, not a skeleton.
+- If loading fails, replace the skeleton with an error and a Retry button, and stop the pulse.
+- If there is nothing to show, show the empty state.
 
 ## Files
 

@@ -33,7 +33,7 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Use for</dt><dd>Media and timers people start and stop: audio lessons, video, a recording, a countdown.</dd>
 <dt>Avoid</dt><dd>Actions that cannot be paused, like Submit or Send. Two-state icons only work when the second tap really undoes the first.</dd>
 <dt>Trigger</dt><dd>Tapping the button, or Space and Enter when it has focus.</dd>
-<dt>Rules</dt><dd><ul><li>The icon always shows what the next tap does, not what is happening now. While playing it shows pause.</li><li>The triangle splits down the middle and each half reshapes into one pause bar, so people see one button change its job instead of two icons swapping.</li><li>The accessible name changes with it: 'Play' becomes 'Pause'.</li><li>When playback reaches the end on its own, the icon morphs back to play.</li></ul></dd>
+<dt>Rules</dt><dd><ul><li>The icon always shows what the next tap does, not what is happening now. While playing it shows pause.</li><li>The triangle splits down the middle and each half reshapes into one pause bar, so people see one button change its job.</li><li>The accessible name changes with it: 'Play' becomes 'Pause'.</li><li>When playback reaches the end on its own, the icon morphs back to play.</li></ul></dd>
 <dt>Feedback</dt><dd>The arrow reshapes into two bars and the progress bar starts moving.</dd>
 <dt>Edge cases</dt><dd><ul><li>Fast double taps toggle twice and end where they started. Never queue them.</li><li>If the media fails to start, morph back to play and say why next to the player.</li><li>Do not combine a changing label with aria-pressed; screen readers would hear 'Pause, pressed'.</li></ul></dd>
 <dt>Timing</dt><dd><code>Icon morph --dur-base --ease-move</code></dd>

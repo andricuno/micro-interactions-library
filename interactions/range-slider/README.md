@@ -16,12 +16,12 @@
 1. The thumb snaps to fixed steps (Rp 1 jt here), so the bubble never shows an odd number like Rp 13.471.200.
 2. A bubble above the thumb shows the formatted value and follows it. It grows slightly while dragging or focused, and settles on release.
 3. The track fills from the minimum up to the thumb.
-4. Numbers that depend on it, like the monthly repayment, update while dragging, not only on release.
+4. Numbers that depend on it, like the monthly repayment, update while dragging.
 5. Pair it with a typed field or quick picks when people may need an exact amount.
 
 **Edge cases**
 
-- Near the ends, the bubble stays inside the track instead of hanging off the edge.
+- Near the ends, the bubble stays within the track.
 - Tapping the track jumps the thumb there.
 - A minimum that changes (by credit limit) moves the start label and clamps the current value, with a note saying why.
 - Very wide ranges (Rp 1 jt to Rp 2 M) need bigger steps at the top, or a typed field.

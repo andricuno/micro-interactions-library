@@ -35,7 +35,7 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Trigger</dt><dd>Every keystroke, and tapping a quick-pick chip.</dd>
 <dt>Rules</dt><dd><ul><li>Group thousands with dots as people type, and keep the cursor where it was.</li><li>Store the raw number; dots are for display only.</li><li>Use large type, a fixed Rp in front, and the number keypad on mobile.</li><li>Hard limits, like going over the balance, show at once, because more typing can't fix them. A minimum waits until people leave the field.</li><li>Offer quick-pick chips for common amounts and for Max.</li></ul></dd>
 <dt>Feedback</dt><dd>1000000 reads as 1.000.000 while typing, and the helper line repeats the full amount.</dd>
-<dt>Edge cases</dt><dd><ul><li>Leading zeros are dropped.</li><li>Pasted 'Rp 1.500.000,00' keeps the digits before the comma.</li><li>Max is the balance minus any fee, not the raw balance.</li></ul></dd>
+<dt>Edge cases</dt><dd><ul><li>Leading zeros are dropped.</li><li>Pasted 'Rp 1.500.000,00' keeps the digits before the comma.</li><li>Max is the balance after any fee.</li></ul></dd>
 <dt>Timing</dt><dd><code>Formatting is instant; border color --dur-fast</code></dd>
 <dt>Accessibility</dt><dd>Essential. Visible label, inputmode=numeric, errors linked with aria-describedby.</dd>
 </dl>

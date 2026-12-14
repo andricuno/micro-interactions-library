@@ -13,7 +13,7 @@
 
 **Rules**
 
-1. Check the value when people leave the field or submit, not on every keystroke.
+1. Check the value only when people leave the field or submit.
 2. On an error, the border turns red and a message appears under the field. On submit, the field also shakes briefly.
 3. Clear the error as soon as the person edits.
 4. When the value is valid, show a quiet check.

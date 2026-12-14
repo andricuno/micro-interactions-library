@@ -13,7 +13,7 @@
 
 **Rules**
 
-1. One button hides or shows every amount on the screen, not only the one next to it.
+1. One button hides or shows every amount on the screen at once.
 2. The digits fade into six dots. It is always six, so the dots don't give away how long the number is.
 3. The amount keeps its width while it swaps, so nothing around it moves.
 4. The eye icon swaps on the same beat as the digits.
@@ -23,7 +23,7 @@
 **Edge cases**
 
 - A hidden balance stays hidden in screenshots and in the app switcher preview.
-- Signing in on a new device uses the product default, never a choice remembered from another device.
+- Signing in on a new device uses the product default, because this choice is stored per device.
 - Screen readers must not read a hidden value: hide it with visibility, not opacity alone, and give the mask a text label such as 'Balance hidden'.
 
 ## Files

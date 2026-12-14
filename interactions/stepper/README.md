@@ -21,10 +21,10 @@
 
 **Edge cases**
 
-- Holding into the limit stops the repeat at once, and it shakes once, not on every repeat.
+- Holding into the limit stops the repeat at once, and it shakes once.
 - Releasing or sliding the pointer off the button stops the repeat.
 - A typed value off the step grid (13 with steps of 3) rounds to the nearest valid step and says so.
-- Dependent numbers (repayment, total) update on each step, not only at the end of a hold.
+- Dependent numbers (repayment, total) update on each step while the button is held.
 
 ## Files
 

@@ -7,7 +7,7 @@
 - **Use for:** Destructive or costly actions: cancel funding, withdraw all, delete account.
 - **Avoid:** Routine confirmations. Too many dialogs train people to click through.
 - **Trigger:** Tapping a destructive action.
-- **Feedback:** Page dims; dialog appears in place, not from an edge.
+- **Feedback:** Page dims; dialog grows in its own place.
 - **Timing:** `Enter --dur-base --ease-out, exit --dur-fast --ease-in`
 - **Accessibility:** Essential. Use role=alertdialog, and keep focus inside the dialog until it closes.
 

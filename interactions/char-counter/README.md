@@ -17,7 +17,7 @@
 2. From 80% of the limit, switch to what is left ('8 left') in the normal text color, so it reads as a warning without relying on color.
 3. Let people type past the limit instead of cutting them off. The counter turns red with how far over they are, and submit says what to fix.
 4. Never silently trim pasted text. Show all of it and let people choose what to cut.
-5. Screen readers hear the count only at thresholds (10 left, limit reached, over), not on every keystroke.
+5. Screen readers hear the count only at thresholds (10 left, limit reached, over).
 
 **Edge cases**
 

@@ -19,8 +19,8 @@
 
 **Edge cases**
 
-- Indeterminate state (some children selected) shows a dash, not a check.
-- Consent boxes start unchecked. A pre-ticked box is not clear consent under most data-protection laws, including Indonesia's PDP Law.
+- Indeterminate state (some children selected) shows a horizontal dash.
+- Consent boxes start unchecked. A pre-ticked box is not clear consent under most data-protection laws, including Indonesia's PDP Law (Law No. 27 of 2022).
 
 ## Files
 
