@@ -20,7 +20,7 @@
 **Edge cases**
 
 - If the browser blocks copying, show 'Select and copy' and highlight the text.
-- Repeated taps restart the 1.5s timer instead of stacking labels.
+- Repeated taps only restart the 1.5s timer, so just one label shows.
 
 ## Files
 

@@ -14,7 +14,7 @@
 **Rules**
 
 1. The icon always shows what the next tap does, not what is happening now. While playing it shows pause.
-2. The triangle splits down the middle and each half reshapes into one pause bar, so people see one button change its job instead of two icons swapping.
+2. The triangle splits down the middle and each half reshapes into one pause bar, so people see one button change its job.
 3. The accessible name changes with it: 'Play' becomes 'Pause'.
 4. When playback reaches the end on its own, the icon morphs back to play.
 

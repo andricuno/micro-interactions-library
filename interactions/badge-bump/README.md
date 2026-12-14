@@ -14,12 +14,12 @@
 **Rules**
 
 1. The badge grows briefly, then settles.
-2. It bumps only when the count goes up, never when it goes down.
+2. It bumps only when the count goes up.
 3. Above 99, show 99+.
 
 **Edge cases**
 
-- When several items arrive at once, bump once, not once per item.
+- When several items arrive at once, the badge bumps once.
 - When the count reaches 0, the badge fades out.
 
 ## Files

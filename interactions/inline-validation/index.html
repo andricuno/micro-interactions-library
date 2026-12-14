@@ -33,7 +33,7 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Use for</dt><dd>Fields with a format rule: NIK, phone, email, account number.</dd>
 <dt>Avoid</dt><dd>Validating on every keystroke. For live checks while typing, use Validate when typing stops.</dd>
 <dt>Trigger</dt><dd>Leaving the field (blur) or tapping submit.</dd>
-<dt>Rules</dt><dd><ul><li>Check the value when people leave the field or submit, not on every keystroke.</li><li>On an error, the border turns red and a message appears under the field. On submit, the field also shakes briefly.</li><li>Clear the error as soon as the person edits.</li><li>When the value is valid, show a quiet check.</li></ul></dd>
+<dt>Rules</dt><dd><ul><li>Check the value only when people leave the field or submit.</li><li>On an error, the border turns red and a message appears under the field. On submit, the field also shakes briefly.</li><li>Clear the error as soon as the person edits.</li><li>When the value is valid, show a quiet check.</li></ul></dd>
 <dt>Feedback</dt><dd>A red border and a message that says how to fix it. The shake only draws the eye there.</dd>
 <dt>Edge cases</dt><dd><ul><li>If a pasted value has spaces or dashes, remove them before checking.</li><li>Server-side check (NIK already registered) shows the same way, after a short wait.</li></ul></dd>
 <dt>Timing</dt><dd><code>Shake --dur-slow --ease-move</code></dd>

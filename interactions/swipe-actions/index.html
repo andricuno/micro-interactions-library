@@ -35,7 +35,7 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Trigger</dt><dd>Swiping a row to the left.</dd>
 <dt>Rules</dt><dd><ul><li>The row follows the finger sideways; vertical movement scrolls the list instead.</li><li>Released past half the action width, it snaps open; before that, it snaps closed.</li><li>One row open at a time; touching another row closes it.</li><li>Tapping the action collapses the row and offers Undo.</li></ul></dd>
 <dt>Feedback</dt><dd>The action appears behind the row as it slides, so people see what they are about to do.</dd>
-<dt>Edge cases</dt><dd><ul><li>Pulling past the action adds resistance instead of showing empty space.</li><li>If the action fails, the row slides back and a toast explains why.</li><li>Right-to-left languages swipe the other way.</li></ul></dd>
+<dt>Edge cases</dt><dd><ul><li>Pulling past the action gets heavier, so the empty space behind the row never shows.</li><li>If the action fails, the row slides back and a toast explains why.</li><li>Right-to-left languages swipe the other way.</li></ul></dd>
 <dt>Timing</dt><dd><code>No easing while dragging; snap --dur-base --ease-out; collapse --dur-base --ease-in</code></dd>
 <dt>Accessibility</dt><dd>Every swipe action must also work without a swipe: a menu, long press or the detail screen. Focusing the action reveals it.</dd>
 </dl>

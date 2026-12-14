@@ -33,9 +33,9 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Use for</dt><dd>Lists, cards and dashboards that take more than about 300ms to load.</dd>
 <dt>Avoid</dt><dd>Loads under 300ms, where it only flashes, and a single button waiting on an action (use the loading button).</dd>
 <dt>Trigger</dt><dd>The app starts loading data.</dd>
-<dt>Rules</dt><dd><ul><li>Wait 300ms before showing the skeleton.</li><li>The skeleton matches the real layout, with the same rows and sizes.</li><li>The real content fades in over the skeleton instead of jumping in.</li></ul></dd>
+<dt>Rules</dt><dd><ul><li>Wait 300ms before showing the skeleton.</li><li>The skeleton matches the real layout, with the same rows and sizes.</li><li>The real content fades in over the skeleton.</li></ul></dd>
 <dt>Feedback</dt><dd>Gentle pulse says 'content is coming, and it will look like this'.</dd>
-<dt>Edge cases</dt><dd><ul><li>If loading fails, replace the skeleton with an error and a Retry button, never an endless pulse.</li><li>If there is nothing to show, show the empty state, not a skeleton.</li></ul></dd>
+<dt>Edge cases</dt><dd><ul><li>If loading fails, replace the skeleton with an error and a Retry button, and stop the pulse.</li><li>If there is nothing to show, show the empty state.</li></ul></dd>
 <dt>Timing</dt><dd><code>Pulse 1.35s loop, content fade --dur-base</code></dd>
 <dt>Accessibility</dt><dd>Essential. aria-busy=true on the container while loading. The pulse stops under reduced motion.</dd>
 </dl>

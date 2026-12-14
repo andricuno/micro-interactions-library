@@ -23,7 +23,7 @@
 
 - If the app is closed while pending, show this status again when it reopens.
 - Success arrives after the person left: send a push notification and show a toast on their next visit.
-- Pending for hours, like over a bank holiday: say when the money will likely land instead of repeating 'Processing'.
+- Pending for hours, like over a bank holiday: say when the money will likely land.
 - A timeout is not a failure: check the status before offering Try again.
 
 ## Files

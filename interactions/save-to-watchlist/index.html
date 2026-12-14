@@ -34,8 +34,8 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Avoid</dt><dd>Serious actions, because the bounce makes things feel playful.</dd>
 <dt>Trigger</dt><dd>Tapping the icon.</dd>
 <dt>Rules</dt><dd><ul><li>The icon fills and pops, overshooting slightly.</li><li>At the same moment 8 small dots in the same color burst out from behind the icon and fade, once.</li><li>The count updates at the same time.</li><li>Tapping again undoes it, with no pop and no dots on the way out.</li></ul></dd>
-<dt>Feedback</dt><dd>The pop, the fill and the burst of dots feel like a small reward for a small action.</dd>
-<dt>Edge cases</dt><dd><ul><li>If the server fails, empty the icon again and show a toast.</li><li>Treat a double tap as one toggle, not two.</li><li>Items that are already saved load filled, with no burst. Only a new tap earns it.</li><li>In lists where people save many items in a row, keep the dots this small and short, or drop them.</li></ul></dd>
+<dt>Feedback</dt><dd>The pop, the fill and the burst of dots mark that the item is saved.</dd>
+<dt>Edge cases</dt><dd><ul><li>If the server fails, empty the icon again and show a toast.</li><li>A double tap counts as one toggle.</li><li>Items that are already saved load filled, with no burst. Only a new tap earns it.</li><li>In lists where people save many items in a row, keep the dots this small and short, or drop them.</li></ul></dd>
 <dt>Timing</dt><dd><code>Pop --dur-slow --ease-spring, dots --dur-slower --ease-out</code></dd>
 <dt>Accessibility</dt><dd>Non-essential motion. Under reduced motion there is no pop and no dots, and aria-pressed carries the state.</dd>
 </dl>

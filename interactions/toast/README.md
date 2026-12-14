@@ -9,7 +9,7 @@
 - **Trigger:** An action has just succeeded.
 - **Feedback:** The bar comes in from its edge and leaves the same way, only faster.
 - **Timing:** `Enter --dur-slow --ease-out, exit --dur-base --ease-in`
-- **Accessibility:** Essential, but under reduced motion it can fade in instead of sliding.
+- **Accessibility:** Essential, but under reduced motion it can simply fade in.
 
 **Rules**
 

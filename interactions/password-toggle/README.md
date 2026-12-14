@@ -15,7 +15,7 @@
 
 1. The password starts hidden. The button is labeled 'Show password' and shows as pressed while the password is visible.
 2. Toggling keeps focus and the cursor where they were, so people can keep typing without tapping the field again.
-3. The icon changes by erasing or drawing a slash across the eye, not by jumping to a new icon.
+3. The icon changes by erasing or drawing a slash across the eye.
 4. Hide it again when the form is submitted or the page is left, so it is not visible when people come back.
 5. Paste and password managers keep working.
 

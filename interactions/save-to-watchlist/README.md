@@ -7,7 +7,7 @@
 - **Use for:** Bookmark, favorite, watchlist and like buttons.
 - **Avoid:** Serious actions, because the bounce makes things feel playful.
 - **Trigger:** Tapping the icon.
-- **Feedback:** The pop, the fill and the burst of dots feel like a small reward for a small action.
+- **Feedback:** The pop, the fill and the burst of dots mark that the item is saved.
 - **Timing:** `Pop --dur-slow --ease-spring, dots --dur-slower --ease-out`
 - **Accessibility:** Non-essential motion. Under reduced motion there is no pop and no dots, and aria-pressed carries the state.
 
@@ -21,7 +21,7 @@
 **Edge cases**
 
 - If the server fails, empty the icon again and show a toast.
-- Treat a double tap as one toggle, not two.
+- A double tap counts as one toggle.
 - Items that are already saved load filled, with no burst. Only a new tap earns it.
 - In lists where people save many items in a row, keep the dots this small and short, or drop them.
 

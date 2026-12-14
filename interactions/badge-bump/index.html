@@ -33,9 +33,9 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Use for</dt><dd>Unread counts on notifications, inbox, cart.</dd>
 <dt>Avoid</dt><dd>Counts that change every second, where the bump turns into noise.</dd>
 <dt>Trigger</dt><dd>The count goes up.</dd>
-<dt>Rules</dt><dd><ul><li>The badge grows briefly, then settles.</li><li>It bumps only when the count goes up, never when it goes down.</li><li>Above 99, show 99+.</li></ul></dd>
+<dt>Rules</dt><dd><ul><li>The badge grows briefly, then settles.</li><li>It bumps only when the count goes up.</li><li>Above 99, show 99+.</li></ul></dd>
 <dt>Feedback</dt><dd>The bump catches the eye without a sound or a banner.</dd>
-<dt>Edge cases</dt><dd><ul><li>When several items arrive at once, bump once, not once per item.</li><li>When the count reaches 0, the badge fades out.</li></ul></dd>
+<dt>Edge cases</dt><dd><ul><li>When several items arrive at once, the badge bumps once.</li><li>When the count reaches 0, the badge fades out.</li></ul></dd>
 <dt>Timing</dt><dd><code>--dur-slow --ease-spring</code></dd>
 <dt>Accessibility</dt><dd>Non-essential motion. Under reduced motion there is no bump, and the label reads 'Notifications, 3 unread'.</dd>
 </dl>

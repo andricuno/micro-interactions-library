@@ -35,7 +35,7 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Trigger</dt><dd>Tapping the switch or its label.</dd>
 <dt>Rules</dt><dd><ul><li>The knob slides and the track fills at the same time.</li><li>On pointer devices, hover shows a soft halo around the track.</li><li>While pressed, the knob stretches slightly toward where it will go.</li><li>The change applies at once, before the server confirms it (an optimistic update).</li><li>If the save fails, slide back and explain why.</li></ul></dd>
 <dt>Feedback</dt><dd>The knob position and track color show the state, and the label says it in words.</dd>
-<dt>Edge cases</dt><dd><ul><li>If people toggle quickly back and forth, send only the final state to the server.</li><li>Toggles with legal effect (consent) need confirmation, not just a switch.</li></ul></dd>
+<dt>Edge cases</dt><dd><ul><li>If people toggle quickly back and forth, send only the final state to the server.</li><li>Toggles with legal effect (consent) need a separate confirmation step.</li></ul></dd>
 <dt>Timing</dt><dd><code>--dur-base, --ease-move</code></dd>
 <dt>Accessibility</dt><dd>Essential. role=switch with aria-checked; color is never the only cue.</dd>
 </dl>

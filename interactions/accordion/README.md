@@ -14,7 +14,7 @@
 **Rules**
 
 1. The panel grows to fit its content, and the arrow turns 180°.
-2. Content below slides down smoothly instead of jumping.
+2. Content below slides down smoothly.
 3. Several sections can be open at once, unless the design allows only one.
 
 **Edge cases**

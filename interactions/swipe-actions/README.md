@@ -20,7 +20,7 @@
 
 **Edge cases**
 
-- Pulling past the action adds resistance instead of showing empty space.
+- Pulling past the action gets heavier, so the empty space behind the row never shows.
 - If the action fails, the row slides back and a toast explains why.
 - Right-to-left languages swipe the other way.
 
