@@ -1,6 +1,6 @@
 # Character counter
 
-[Live demo](https://erlandri.github.io/micro-interactions-library/interactions/char-counter/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/char-counter/) · [All interactions](../../README.md)
 
 
 - **Category:** Forms

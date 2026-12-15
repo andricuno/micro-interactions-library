@@ -1,6 +1,6 @@
 /* Gallery page: renders every pattern from patterns.js and wires the controls. */
 {
-const REPO = "https://github.com/erlandri/micro-interactions-library/tree/main/interactions/";
+const REPO = "https://github.com/andricuno/micro-interactions-library/tree/main/interactions/";
 const $ = s => document.querySelector(s);
 const root = document.documentElement;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

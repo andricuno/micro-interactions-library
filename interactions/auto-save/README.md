@@ -1,6 +1,6 @@
 # Auto-save indicator
 
-[Live demo](https://erlandri.github.io/micro-interactions-library/interactions/auto-save/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/auto-save/) · [All interactions](../../README.md)
 
 
 - **Category:** Reactions and status

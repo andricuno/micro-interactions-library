@@ -1,6 +1,6 @@
 # Status change chip
 
-[Live demo](https://erlandri.github.io/micro-interactions-library/interactions/status-chip/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/status-chip/) · [All interactions](../../README.md)
 
 
 - **Category:** Reactions and status

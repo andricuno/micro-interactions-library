@@ -1,6 +1,6 @@
 # Play to pause icon morph
 
-[Live demo](https://erlandri.github.io/micro-interactions-library/interactions/play-pause/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/play-pause/) · [All interactions](../../README.md)
 
 
 - **Category:** Buttons and actions

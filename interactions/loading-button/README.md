@@ -1,6 +1,6 @@
 # Loading to success button
 
-[Live demo](https://erlandri.github.io/micro-interactions-library/interactions/loading-button/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/loading-button/) · [All interactions](../../README.md)
 
 
 - **Category:** Buttons and actions

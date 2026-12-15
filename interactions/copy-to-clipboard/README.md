@@ -1,6 +1,6 @@
 # Copy to clipboard
 
-[Live demo](https://erlandri.github.io/micro-interactions-library/interactions/copy-to-clipboard/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/copy-to-clipboard/) · [All interactions](../../README.md)
 
 
 - **Category:** Buttons and actions

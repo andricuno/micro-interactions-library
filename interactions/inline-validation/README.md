@@ -1,6 +1,6 @@
 # Inline validation
 
-[Live demo](https://erlandri.github.io/micro-interactions-library/interactions/inline-validation/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/inline-validation/) · [All interactions](../../README.md)
 
 
 - **Category:** Forms

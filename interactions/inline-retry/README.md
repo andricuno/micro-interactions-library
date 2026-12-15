@@ -1,6 +1,6 @@
 # Inline retry
 
-[Live demo](https://erlandri.github.io/micro-interactions-library/interactions/inline-retry/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/inline-retry/) · [All interactions](../../README.md)
 
 
 - **Category:** Loading and progress

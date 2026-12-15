@@ -1,6 +1,6 @@
 # Button press
 
-[Live demo](https://erlandri.github.io/micro-interactions-library/interactions/button-press/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/button-press/) · [All interactions](../../README.md)
 
 
 - **Category:** Press, hover and focus

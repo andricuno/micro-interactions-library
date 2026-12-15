@@ -4,7 +4,7 @@ Small UI moments, like a button reacting when tapped or a bar sliding in instead
 
 I built this as my own reference as a product manager, but feel free to browse and use anything here :) I've worked in fintech for years, so you'll see a lot of money examples, like loans, top-ups and bank transfers.
 
-**[Open the live demo](https://erlandri.github.io/micro-interactions-library/)**
+**[Open the live demo](https://andricuno.github.io/micro-interactions-library/)**
 
 The live demo opens in Bahasa Indonesia. Tap EN at the top, or add `?lang=en` to the link, to read it in English.
 
