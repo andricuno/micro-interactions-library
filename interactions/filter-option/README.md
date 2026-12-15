@@ -1,6 +1,6 @@
 # Filter option highlight
 
-[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/filter-option/) · [All interactions](../../README.md)
+[Live demo](https://erlandri.github.io/micro-interactions-library/interactions/filter-option/) · [All interactions](../../README.md)
 
 
 - **Category:** Press, hover and focus

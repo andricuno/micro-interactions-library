@@ -1,6 +1,6 @@
 # Skeleton loader
 
-[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/skeleton-loader/) · [All interactions](../../README.md)
+[Live demo](https://erlandri.github.io/micro-interactions-library/interactions/skeleton-loader/) · [All interactions](../../README.md)
 
 
 - **Category:** Loading and progress

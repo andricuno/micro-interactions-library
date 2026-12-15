@@ -1,6 +1,6 @@
 # Badge bump
 
-[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/badge-bump/) · [All interactions](../../README.md)
+[Live demo](https://erlandri.github.io/micro-interactions-library/interactions/badge-bump/) · [All interactions](../../README.md)
 
 
 - **Category:** Reactions and status

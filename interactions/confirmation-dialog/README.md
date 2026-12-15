@@ -1,6 +1,6 @@
 # Confirmation dialog
 
-[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/confirmation-dialog/) · [All interactions](../../README.md)
+[Live demo](https://erlandri.github.io/micro-interactions-library/interactions/confirmation-dialog/) · [All interactions](../../README.md)
 
 
 - **Category:** Enter and exit

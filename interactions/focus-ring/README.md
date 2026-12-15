@@ -1,6 +1,6 @@
 # Focus ring
 
-[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/focus-ring/) · [All interactions](../../README.md)
+[Live demo](https://erlandri.github.io/micro-interactions-library/interactions/focus-ring/) · [All interactions](../../README.md)
 
 
 - **Category:** Press, hover and focus

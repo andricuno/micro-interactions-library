@@ -1,6 +1,6 @@
 # OTP code input
 
-[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/otp-input/) · [All interactions](../../README.md)
+[Live demo](https://erlandri.github.io/micro-interactions-library/interactions/otp-input/) · [All interactions](../../README.md)
 
 
 - **Category:** Forms
