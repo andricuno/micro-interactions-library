@@ -135,4 +135,4 @@ Names, amounts and account numbers in the demos are sample data.
 
 ## License
 
-[MIT](LICENSE) © 2026 Erland Andriano
+[MIT](LICENSE) © 2026 Andricuno

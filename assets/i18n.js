@@ -56,6 +56,8 @@
       a.href = "?lang=" + a.dataset.lang + location.hash;
       a.dataset.lang === lang ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
     });
+    // The static <title> is Bahasa; English comes from <html data-title-en>.
+    if (lang === "en" && document.documentElement.dataset.titleEn) document.title = document.documentElement.dataset.titleEn;
     if (!on) return;
     document.title = tx(document.title);
     document.querySelectorAll("[data-i18n-html]").forEach(el => { const h = ID.html[el.dataset.i18nHtml]; if (h) el.innerHTML = h; });
