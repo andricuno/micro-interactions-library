@@ -1,6 +1,6 @@
 # Validate when typing stops
 
-[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/validate-on-pause/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/validate-on-pause/) · [All interactions](../../README.md)
 
 
 - **Category:** Forms

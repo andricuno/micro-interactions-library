@@ -1,6 +1,6 @@
 # Info tooltip
 
-[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/info-tooltip/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/info-tooltip/) · [All interactions](../../README.md)
 
 
 - **Category:** Enter and exit

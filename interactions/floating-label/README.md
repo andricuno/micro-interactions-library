@@ -1,6 +1,6 @@
 # Floating label
 
-[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/floating-label/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/floating-label/) · [All interactions](../../README.md)
 
 
 - **Category:** Forms

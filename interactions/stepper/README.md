@@ -1,6 +1,6 @@
 # Stepper with hold to repeat
 
-[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/stepper/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/stepper/) · [All interactions](../../README.md)
 
 
 - **Category:** Selection

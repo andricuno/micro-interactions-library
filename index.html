@@ -1,12 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id" data-title-en="Micro-interaction library">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Micro-interaction library</title>
-<meta name="description" content="42 UI micro-interactions with live demos, specs for PRDs and copy-paste CSS. Plain HTML, CSS and JavaScript.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Pustaka micro-interaction</title>
+<meta name="description" content="42 momen kecil yang bikin antarmuka terasa responsif. Masing-masing punya demo langsung, spec untuk PRD, dan CSS yang bisa kamu salin.">
+<link rel="canonical" href="https://andricuno.github.io/micro-interactions-library/">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pustaka micro-interaction">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://andricuno.github.io/micro-interactions-library/">
+<meta property="og:title" content="Pustaka micro-interaction">
+<meta property="og:description" content="42 momen kecil yang bikin antarmuka terasa responsif. Masing-masing punya demo langsung, spec untuk PRD, dan CSS yang bisa kamu salin.">
+<meta property="og:image" content="https://andricuno.github.io/micro-interactions-library/assets/og/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/site.css">
@@ -20,7 +32,7 @@
 <div class="lang" role="group" aria-label="Bahasa / Language"><a data-lang="id" lang="id" href="?lang=id">ID</a><a data-lang="en" lang="en" href="?lang=en">EN</a></div>
 <h1>Micro-interaction library</h1>
 <p data-i18n-html="intro">42 small moments that make an interface feel responsive, like a button that sinks a little when you tap it. Each one comes with a live demo, a spec you can paste into a PRD, and CSS you can copy as it is. I've worked in fintech for years, so most examples come from there, and you'll see plenty of loans, balances and bank transfers below.</p>
-<div class="links"><a class="cp pri" href="#tokens">Get the tokens</a><a class="cp" href="https://github.com/erlandsalim/micro-interactions-library">View on GitHub</a><button class="cp" id="speedb" type="button" aria-expanded="false" aria-controls="speed">Timing and easing<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+<div class="links"><a class="cp pri" href="#tokens">Get the tokens</a><a class="cp" href="https://github.com/andricuno/micro-interactions-library">View on GitHub</a><button class="cp" id="speedb" type="button" aria-expanded="false" aria-controls="speed">Timing and easing<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 </div>
 <div class="scale" id="speed" role="region" aria-labelledby="sph" hidden>
 <div class="sp-intro"><h2 id="sph">Get the speed right</h2><p data-i18n-html="spIntro">When people tap something, they should feel the interface answer them. If it moves too slowly it feels sluggish, but if it moves too fast they miss it. Each kind of movement has a speed that feels right, and easing (how a movement speeds up and slows down) changes the feel just as much. Play with both below until you find what fits the interaction you have in mind.</p></div>
@@ -67,7 +79,7 @@
 <p class="note" style="max-width:70ch" data-i18n-html="tokNote">Paste this once into your global stylesheet, or link <code>tokens.css</code>. Every pattern reads from these variables, so changing one value updates the timing across your whole product. Map the color variables to your own design system's colors.</p>
 <div class="durs" id="durs" aria-label="Duration tokens compared"></div>
 <pre id="tokpre"></pre>
-<p class="foot" data-i18n-html="foot">Timing ranges follow Nielsen Norman Group guidance on UI animation duration (Laubheimer, 2020), and each spec is built on the trigger, rules and feedback parts of the microinteraction model (Saffer, 2013). Gesture rules follow WCAG 2.2 criteria 2.5.1 and 2.5.7. Names and amounts in the demos are made up, in the style of an Indonesian lending app: Rp is rupiah, jt is juta (million), and KTP and NIK are the national ID card and its number. Made by <a href="https://github.com/erlandsalim">Erland Andriano</a>, MIT licensed.</p>
+<p class="foot" data-i18n-html="foot">Timing ranges follow Nielsen Norman Group guidance on UI animation duration (Laubheimer, 2020), and each spec is built on the trigger, rules and feedback parts of the microinteraction model (Saffer, 2013). Gesture rules follow WCAG 2.2 criteria 2.5.1 and 2.5.7. Names and amounts in the demos are made up, in the style of an Indonesian lending app: Rp is rupiah, jt is juta (million), and KTP and NIK are the national ID card and its number. Made by <a href="https://github.com/andricuno">Andricuno</a>, MIT licensed.</p>
 </div>
 </section>
 

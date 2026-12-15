@@ -1,6 +1,6 @@
 # PIN pad
 
-[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/pin-pad/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/pin-pad/) · [All interactions](../../README.md)
 
 
 - **Category:** Forms

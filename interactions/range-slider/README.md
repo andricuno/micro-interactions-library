@@ -1,6 +1,6 @@
 # Range slider with value bubble
 
-[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/range-slider/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/range-slider/) · [All interactions](../../README.md)
 
 
 - **Category:** Selection

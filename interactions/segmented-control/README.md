@@ -1,6 +1,6 @@
 # Segmented control
 
-[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/segmented-control/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/segmented-control/) · [All interactions](../../README.md)
 
 
 - **Category:** Selection

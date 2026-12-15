@@ -1,6 +1,6 @@
 # Show and hide password
 
-[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/password-toggle/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/password-toggle/) · [All interactions](../../README.md)
 
 
 - **Category:** Forms

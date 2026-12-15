@@ -5,7 +5,7 @@ const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const { TOKENS_CSS, PATTERNS, specMd, prettyCss } = require(path.join(ROOT, "assets/patterns.js"));
 const { DEMOS } = require(path.join(ROOT, "assets/demos.js"));
-const LIVE = "https://erlandsalim.github.io/micro-interactions-library/";
+const LIVE = "https://andricuno.github.io/micro-interactions-library/";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 fs.writeFileSync(path.join(ROOT, "tokens.css"), "/* Motion tokens. Every pattern in this library reads these variables. */\n" + TOKENS_CSS + "\n");
@@ -31,8 +31,20 @@ for (const p of PATTERNS) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.name)} · Micro-interaction library</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="${esc(p.name)} micro-interaction. ${esc(p.feedback)} Live demo, spec and copy-paste CSS.">
+<link rel="canonical" href="https://andricuno.github.io/micro-interactions-library/interactions/${p.id}/">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Micro-interaction library">
+<meta property="og:url" content="https://andricuno.github.io/micro-interactions-library/interactions/${p.id}/">
+<meta property="og:title" content="${esc(p.name)} · Micro-interaction library">
+<meta property="og:description" content="${esc(p.feedback)}">
+<meta property="og:image" content="https://andricuno.github.io/micro-interactions-library/assets/og/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/fonts.css">
 <link rel="stylesheet" href="../../tokens.css">
 <link rel="stylesheet" href="../../assets/base.css">
 <link rel="stylesheet" href="style.css">

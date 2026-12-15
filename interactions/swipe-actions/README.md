@@ -1,6 +1,6 @@
 # Swipe to reveal actions
 
-[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/swipe-actions/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/swipe-actions/) · [All interactions](../../README.md)
 
 
 - **Category:** Gestures

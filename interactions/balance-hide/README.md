@@ -1,6 +1,6 @@
 # Show and hide balance
 
-[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/balance-hide/) · [All interactions](../../README.md)
+[Live demo](https://andricuno.github.io/micro-interactions-library/interactions/balance-hide/) · [All interactions](../../README.md)
 
 
 - **Category:** Buttons and actions
