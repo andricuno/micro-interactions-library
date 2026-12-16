@@ -30,7 +30,7 @@ html: {
 
 ui: {
   "Micro-interaction library": "Pustaka micro-interaction",
-  "Get the tokens": "Ambil token", "View on GitHub": "Lihat di GitHub", "Timing and easing": "Timing dan easing",
+  "Get the tokens": "Ambil token", "View on GitHub": "Lihat di GitHub", "UX laws": "Hukum UX", "Timing and easing": "Timing dan easing",
   "Get the speed right": "Pas-kan kecepatannya",
   "Play easings": "Putar easing",
   "All four dots take the same time, but each one speeds up and slows down differently. Watch where each dot lingers.": "Keempat titik butuh waktu yang sama, tapi masing-masing mempercepat dan melambat dengan cara berbeda. Perhatikan di mana tiap titik berlama-lama.",

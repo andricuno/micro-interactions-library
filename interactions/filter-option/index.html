@@ -20,23 +20,25 @@
 <link rel="stylesheet" href="../../assets/fonts.css">
 <link rel="stylesheet" href="../../tokens.css">
 <link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/brand.css">
 <link rel="stylesheet" href="style.css">
 <style>
-main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,48px) 16px}
-.back{font-size:14px;color:var(--muted)}
-h1{font-size:clamp(30px,5vw,40px);line-height:1.1;margin:12px 0 4px}
-.cat{color:var(--muted);margin:0 0 20px}
-.stage{border:1px solid var(--line);border-radius:14px;min-height:280px}
-h2{font-size:20px;margin:28px 0 10px}
+main{max-width:760px;margin:0 auto;padding:0 16px clamp(40px,6vw,72px)}
+.site-top{max-width:760px;margin:0 auto;padding:20px 16px}
+.back{font-size:15px;color:var(--muted)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:24px 0 6px}
+.cat{color:var(--c);font-weight:500;margin:0 0 20px}
+.stage{border-radius:20px;min-height:280px;background:var(--t)}
+h2{font-size:24px;margin:36px 0 12px}
 dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 14px;margin:0}
 dt{color:var(--muted)}dd{margin:0}dd ul{margin:0;padding-left:1.1em}
-pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font-size:13px;line-height:1.5}
+pre{overflow-x:auto;padding:16px;border-radius:14px;background:var(--stage);font-size:13px;line-height:1.5}
 @media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
 </style>
 </head>
 <body>
-<main>
-<a class="back" href="../../#filter-option">← All interactions</a>
+<header class="site-top"><a class="home" href="../../">micro ux<i>.</i></a><a class="back" href="../../#filter-option">← All interactions</a></header>
+<main data-c="Press, hover and focus">
 <h1>Filter option highlight</h1>
 <p class="cat">Press, hover and focus</p>
 <div class="stage"><div class="col wide"><span class="k">Loan grade</span><ul class="mi-opts" id="d-opts" role="listbox" aria-multiselectable="true" aria-label="Loan grade" tabindex="0"><li class="mi-opt" role="option" id="d-o1" aria-selected="false" data-n="12"><i class="ck"></i>Grade A<span class="n">12</span></li><li class="mi-opt" role="option" id="d-o2" aria-selected="true" data-n="27"><i class="ck"></i>Grade B<span class="n">27</span></li><li class="mi-opt" role="option" id="d-o3" aria-selected="false" data-n="18"><i class="ck"></i>Grade C<span class="n">18</span></li><li class="mi-opt" role="option" id="d-o4" aria-selected="false" aria-disabled="true" data-n="0"><i class="ck"></i>Grade D<span class="n">0</span></li></ul><p class="msg" id="d-optmsg" role="status">Showing 27 loans</p></div></div>

@@ -20,23 +20,25 @@
 <link rel="stylesheet" href="../../assets/fonts.css">
 <link rel="stylesheet" href="../../tokens.css">
 <link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/brand.css">
 <link rel="stylesheet" href="style.css">
 <style>
-main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,48px) 16px}
-.back{font-size:14px;color:var(--muted)}
-h1{font-size:clamp(30px,5vw,40px);line-height:1.1;margin:12px 0 4px}
-.cat{color:var(--muted);margin:0 0 20px}
-.stage{border:1px solid var(--line);border-radius:14px;min-height:280px}
-h2{font-size:20px;margin:28px 0 10px}
+main{max-width:760px;margin:0 auto;padding:0 16px clamp(40px,6vw,72px)}
+.site-top{max-width:760px;margin:0 auto;padding:20px 16px}
+.back{font-size:15px;color:var(--muted)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:24px 0 6px}
+.cat{color:var(--c);font-weight:500;margin:0 0 20px}
+.stage{border-radius:20px;min-height:280px;background:var(--t)}
+h2{font-size:24px;margin:36px 0 12px}
 dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 14px;margin:0}
 dt{color:var(--muted)}dd{margin:0}dd ul{margin:0;padding-left:1.1em}
-pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font-size:13px;line-height:1.5}
+pre{overflow-x:auto;padding:16px;border-radius:14px;background:var(--stage);font-size:13px;line-height:1.5}
 @media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
 </style>
 </head>
 <body>
-<main>
-<a class="back" href="../../#add-menu">← All interactions</a>
+<header class="site-top"><a class="home" href="../../">micro ux<i>.</i></a><a class="back" href="../../#add-menu">← All interactions</a></header>
+<main data-c="Enter and exit">
 <h1>Add button that morphs into a menu</h1>
 <p class="cat">Enter and exit</p>
 <div class="stage"><div class="row mi-addd"><div class="mi-add" id="d-add"><div class="mi-addp"><button class="mi-addb" id="d-addb" aria-label="Add" aria-haspopup="menu" aria-expanded="false" aria-controls="d-addm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span aria-hidden="true">Add</span></button><div class="mi-addm" id="d-addm" role="menu" aria-label="Add"><button role="menuitem" tabindex="-1" data-done="Added a new page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>New page</button><button role="menuitem" tabindex="-1" data-done="Added a file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 15v5h14v-5"/></svg>File</button><button role="menuitem" tabindex="-1" data-done="Added a link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Link</button></div></div></div><p class="msg k" id="d-addmsg">Nothing added yet</p></div></div>

@@ -20,23 +20,25 @@
 <link rel="stylesheet" href="../../assets/fonts.css">
 <link rel="stylesheet" href="../../tokens.css">
 <link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/brand.css">
 <link rel="stylesheet" href="style.css">
 <style>
-main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,48px) 16px}
-.back{font-size:14px;color:var(--muted)}
-h1{font-size:clamp(30px,5vw,40px);line-height:1.1;margin:12px 0 4px}
-.cat{color:var(--muted);margin:0 0 20px}
-.stage{border:1px solid var(--line);border-radius:14px;min-height:280px}
-h2{font-size:20px;margin:28px 0 10px}
+main{max-width:760px;margin:0 auto;padding:0 16px clamp(40px,6vw,72px)}
+.site-top{max-width:760px;margin:0 auto;padding:20px 16px}
+.back{font-size:15px;color:var(--muted)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:24px 0 6px}
+.cat{color:var(--c);font-weight:500;margin:0 0 20px}
+.stage{border-radius:20px;min-height:280px;background:var(--t)}
+h2{font-size:24px;margin:36px 0 12px}
 dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 14px;margin:0}
 dt{color:var(--muted)}dd{margin:0}dd ul{margin:0;padding-left:1.1em}
-pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font-size:13px;line-height:1.5}
+pre{overflow-x:auto;padding:16px;border-radius:14px;background:var(--stage);font-size:13px;line-height:1.5}
 @media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
 </style>
 </head>
 <body>
-<main>
-<a class="back" href="../../#info-tooltip">← All interactions</a>
+<header class="site-top"><a class="home" href="../../">micro ux<i>.</i></a><a class="back" href="../../#info-tooltip">← All interactions</a></header>
+<main data-c="Enter and exit">
 <h1>Info tooltip</h1>
 <p class="cat">Enter and exit</p>
 <div class="stage"><div class="col wide"><div class="row sb mi-tiprow"><span class="mi-tipw">Platform fee<button type="button" class="mi-info" aria-label="About platform fee" aria-describedby="d-tip1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.01"/></svg></button><span class="mi-tipb" role="tooltip" id="d-tip1" data-side="top">1% of each repayment you receive. No fee on principal you have not received yet.</span></span><b class="num">1%</b></div><div class="row sb mi-tiprow"><span class="mi-tipw">Effective rate<button type="button" class="mi-info" aria-label="About effective rate" aria-describedby="d-tip2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.01"/></svg></button><span class="mi-tipb" role="tooltip" id="d-tip2" data-side="top">Your yearly return after fees, counting that repayments come back every month.</span></span><b class="num">13.2% p.a.</b></div></div></div>

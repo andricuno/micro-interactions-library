@@ -1,0 +1,85 @@
+/* Brand layer, shared look with andricuno/ui-ux-law-forall. Loads after site.css.
+   Type: Bricolage Grotesque (display), Geist (text), Space Mono (timing labels, numbers).
+   White page, light mode only. One colour per category ([data-c] on a card or a pattern page): shown on the category label and as a light tint
+   behind the demo, nowhere else. Demo colours still come from tokens.css. */
+:root{color-scheme:light;
+  --bg:#ffffff;--alu:#ffffff;--stage:#f6f7f8;
+  --ink:#1c1b19;--muted:#57534e;--line:#e5e5e5;
+  --laut:#1d6f9e;--laut-ink:#155478;--laut-tint:#dcebf4;
+  --display:"Bricolage Grotesque",Geist,system-ui,sans-serif;--mono2:"Space Mono",ui-monospace,Menlo,monospace}
+
+/* Category colours: ink shade passes WCAG AA on white and on its tint */
+[data-c]{--c:var(--muted);--t:var(--stage)}
+[data-c="Press, hover and focus"]{--c:#155478;--t:#dcebf4}
+[data-c="Buttons and actions"]{--c:#a63b25;--t:#f6e3dc}
+[data-c="Selection"]{--c:#2c3e66;--t:#e2e6f0}
+[data-c="Enter and exit"]{--c:#3d6b47;--t:#e3eedf}
+[data-c="Forms"]{--c:#865611;--t:#f6ead2}
+[data-c="Loading and progress"]{--c:#a8326e;--t:#f5dfe9}
+[data-c="Reactions and status"]{--c:#6b3f6e;--t:#eee0ee}
+[data-c="Gestures"]{--c:#7a4a2a;--t:#f0e5dc}
+
+/* Type */
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.02}
+h2{font-size:clamp(26px,3vw,32px)}
+.ch h3,.sp-intro h2{font-family:var(--display);font-weight:800;letter-spacing:-.01em}
+.st-t,.readout b,.dr span,#tokpre,.durs .mono{font-family:var(--mono2)}
+.readout b{font-weight:700;letter-spacing:-.02em}
+a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible,.cp:focus-visible{outline:3px solid var(--laut);outline-offset:3px}
+
+/* Header: wordmark left, sister site and language right, same as the UX laws site */
+.top{background:var(--bg)}
+.band.top{padding-top:20px}
+.site-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:clamp(32px,6vw,72px)}
+.site-top a.home{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.01em;text-decoration:none}
+.site-top a.home i{font-style:normal;color:var(--laut)}
+.site-r{display:flex;align-items:center;gap:16px}
+.sis{font-size:15px;font-weight:500;color:var(--muted);text-decoration:none}
+@media (hover:hover){.sis:hover{color:var(--ink);text-decoration:underline}}
+.lang{margin:0;padding:0;gap:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.lang a{display:inline-grid;place-items:center;height:44px;min-width:52px;padding:0 12px;border-radius:0;font-size:14px;font-weight:600;color:#5f6368}
+.lang a[aria-current]{background:var(--ink);color:#fff}
+.head p{font-size:18px;color:var(--ink);max-width:56ch}
+
+/* Chunky buttons in the page chrome (demo buttons keep their own look) */
+.head .cp,#cptok{height:52px;padding:0 22px;border:2px solid var(--line);border-radius:14px;font-size:16px;font-weight:600;box-shadow:0 4px 0 var(--line)}
+.head .cp.pri{border:0;background:var(--laut);color:#fff;box-shadow:0 4px 0 var(--laut-ink)}
+.head .cp:active,#cptok:active{transform:translateY(4px);box-shadow:0 0 0 transparent}
+@media (hover:hover){.head .cp:hover,#cptok:hover{transform:translateY(-2px)}.head .cp.pri:hover{border-color:transparent}}
+#speedb[aria-expanded=true]{border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+.scale{border:2px solid var(--line);border-radius:20px}
+
+/* Filter bar */
+.bar{border-bottom:1px solid var(--line)}
+.chip{border-width:2px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.bar .mi-switch[aria-checked=true]{background:var(--ink)}
+
+/* Cards: grey number, category name in its colour, name in display type, demo on the category tint */
+.card{border:0;border-radius:24px;background:var(--stage)}
+.ch{display:block;padding:20px 22px 14px}
+.ch .lbl{display:block;font-size:15px;margin-bottom:4px}
+.ch .lbl .n{color:var(--muted)}
+.ch .lbl .c{color:var(--c);font-weight:500}
+.ch h3{font-size:24px;line-height:1.15}
+.card .stage{margin:0 14px;border:0;border-radius:16px;background:var(--t)}
+.cb{padding:16px 22px 20px}
+.acts .cp.pri{background:var(--ink);border-color:var(--ink)}
+.acts .cp:not(.pri){border-color:transparent}
+.st-r{background:#fff;border-color:transparent}
+
+/* Rules and tokens */
+.rules li{border-top:2px solid var(--line)}
+.tokens{background:var(--bg)!important}
+.tokens .wrap{padding:clamp(20px,3vw,32px);border-radius:24px;background:var(--stage)}
+.tokens pre{border:0;border-radius:14px}
+.dr i{background:var(--laut)}
+footer,.foot{color:var(--muted)}
+
+@media (max-width:600px){
+  .site-r{gap:10px}
+  .sis{font-size:14px}
+  .head .cp{height:48px;padding:0 16px;font-size:15px}
+  .ch{padding:16px 16px 12px}.card .stage{margin:0 10px}.cb{padding:14px 16px 18px}
+}

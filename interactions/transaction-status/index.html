@@ -20,23 +20,25 @@
 <link rel="stylesheet" href="../../assets/fonts.css">
 <link rel="stylesheet" href="../../tokens.css">
 <link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/brand.css">
 <link rel="stylesheet" href="style.css">
 <style>
-main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,48px) 16px}
-.back{font-size:14px;color:var(--muted)}
-h1{font-size:clamp(30px,5vw,40px);line-height:1.1;margin:12px 0 4px}
-.cat{color:var(--muted);margin:0 0 20px}
-.stage{border:1px solid var(--line);border-radius:14px;min-height:280px}
-h2{font-size:20px;margin:28px 0 10px}
+main{max-width:760px;margin:0 auto;padding:0 16px clamp(40px,6vw,72px)}
+.site-top{max-width:760px;margin:0 auto;padding:20px 16px}
+.back{font-size:15px;color:var(--muted)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:24px 0 6px}
+.cat{color:var(--c);font-weight:500;margin:0 0 20px}
+.stage{border-radius:20px;min-height:280px;background:var(--t)}
+h2{font-size:24px;margin:36px 0 12px}
 dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 14px;margin:0}
 dt{color:var(--muted)}dd{margin:0}dd ul{margin:0;padding-left:1.1em}
-pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font-size:13px;line-height:1.5}
+pre{overflow-x:auto;padding:16px;border-radius:14px;background:var(--stage);font-size:13px;line-height:1.5}
 @media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
 </style>
 </head>
 <body>
-<main>
-<a class="back" href="../../#transaction-status">← All interactions</a>
+<header class="site-top"><a class="home" href="../../">micro ux<i>.</i></a><a class="back" href="../../#transaction-status">← All interactions</a></header>
+<main data-c="Reactions and status">
 <h1>Transaction status</h1>
 <p class="cat">Reactions and status</p>
 <div class="stage"><div class="col" id="d-txn"><div class="mi-txn" data-st="idle"><div class="mi-txn-i"><div class="mi-txn-o" role="radiogroup" aria-label="Demo outcome"><label class="opt"><input type="radio" name="d-txno" value="ok" checked> Bank confirms</label><label class="opt"><input type="radio" name="d-txno" value="fail"> Bank declines</label><label class="opt"><input type="radio" name="d-txno" value="slow"> Bank is slow</label></div><button class="b pri" id="d-txnb">Withdraw Rp 5.000.000</button></div><div class="mi-txn-r"><span class="mi-txn-ic"><i class="mi-txn-ring"></i><svg class="ok" viewBox="0 0 52 52" aria-hidden="true"><circle class="c" cx="26" cy="26" r="23"/><path class="k" d="M15 27l7 7 15-16"/></svg><svg class="no" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M26 15v14M26 36v.01"/></svg></span><p class="mi-txn-t" id="d-txnt" tabindex="-1"></p><p class="msg" id="d-txns" role="status"></p><p class="msg mi-txn-f">The bank declined the transfer. Your money has not moved.</p><div class="mi-txn-d"><b class="big num">Rp 5.000.000</b><span class="k num">To BCA •••• 7890</span><span class="k num">Ref. TRX-0518-0042</span></div><div class="row mi-txn-a" id="d-txna"></div></div></div></div></div>
