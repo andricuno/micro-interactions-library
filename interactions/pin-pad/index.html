@@ -20,23 +20,25 @@
 <link rel="stylesheet" href="../../assets/fonts.css">
 <link rel="stylesheet" href="../../tokens.css">
 <link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/brand.css">
 <link rel="stylesheet" href="style.css">
 <style>
-main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,48px) 16px}
-.back{font-size:14px;color:var(--muted)}
-h1{font-size:clamp(30px,5vw,40px);line-height:1.1;margin:12px 0 4px}
-.cat{color:var(--muted);margin:0 0 20px}
-.stage{border:1px solid var(--line);border-radius:14px;min-height:280px}
-h2{font-size:20px;margin:28px 0 10px}
+main{max-width:760px;margin:0 auto;padding:0 16px clamp(40px,6vw,72px)}
+.site-top{max-width:760px;margin:0 auto;padding:20px 16px}
+.back{font-size:15px;color:var(--muted)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:24px 0 6px}
+.cat{color:var(--c);font-weight:500;margin:0 0 20px}
+.stage{border-radius:20px;min-height:280px;background:var(--t)}
+h2{font-size:24px;margin:36px 0 12px}
 dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 14px;margin:0}
 dt{color:var(--muted)}dd{margin:0}dd ul{margin:0;padding-left:1.1em}
-pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font-size:13px;line-height:1.5}
+pre{overflow-x:auto;padding:16px;border-radius:14px;background:var(--stage);font-size:13px;line-height:1.5}
 @media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
 </style>
 </head>
 <body>
-<main>
-<a class="back" href="../../#pin-pad">← All interactions</a>
+<header class="site-top"><a class="home" href="../../">micro ux<i>.</i></a><a class="back" href="../../#pin-pad">← All interactions</a></header>
+<main data-c="Forms">
 <h1>PIN pad</h1>
 <p class="cat">Forms</p>
 <div class="stage"><div class="col mi-pin-w" id="d-pin"><span class="k">Enter your PIN to withdraw Rp 5.000.000</span><div class="mi-pin" id="d-pind" role="img" aria-label="0 of 6 digits entered"><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="msg" id="d-pinm" role="status">Demo PIN: 123456</p><div class="mi-keys"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="mi-key-l" data-k="forgot">Forgot?</button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Delete last digit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button></div></div></div>

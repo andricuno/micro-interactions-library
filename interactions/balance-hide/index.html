@@ -20,23 +20,25 @@
 <link rel="stylesheet" href="../../assets/fonts.css">
 <link rel="stylesheet" href="../../tokens.css">
 <link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/brand.css">
 <link rel="stylesheet" href="style.css">
 <style>
-main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,48px) 16px}
-.back{font-size:14px;color:var(--muted)}
-h1{font-size:clamp(30px,5vw,40px);line-height:1.1;margin:12px 0 4px}
-.cat{color:var(--muted);margin:0 0 20px}
-.stage{border:1px solid var(--line);border-radius:14px;min-height:280px}
-h2{font-size:20px;margin:28px 0 10px}
+main{max-width:760px;margin:0 auto;padding:0 16px clamp(40px,6vw,72px)}
+.site-top{max-width:760px;margin:0 auto;padding:20px 16px}
+.back{font-size:15px;color:var(--muted)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:24px 0 6px}
+.cat{color:var(--c);font-weight:500;margin:0 0 20px}
+.stage{border-radius:20px;min-height:280px;background:var(--t)}
+h2{font-size:24px;margin:36px 0 12px}
 dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 14px;margin:0}
 dt{color:var(--muted)}dd{margin:0}dd ul{margin:0;padding-left:1.1em}
-pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font-size:13px;line-height:1.5}
+pre{overflow-x:auto;padding:16px;border-radius:14px;background:var(--stage);font-size:13px;line-height:1.5}
 @media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
 </style>
 </head>
 <body>
-<main>
-<a class="back" href="../../#balance-hide">← All interactions</a>
+<header class="site-top"><a class="home" href="../../">micro ux<i>.</i></a><a class="back" href="../../#balance-hide">← All interactions</a></header>
+<main data-c="Buttons and actions">
 <h1>Show and hide balance</h1>
 <p class="cat">Buttons and actions</p>
 <div class="stage"><div class="mi-wallet" id="d-wal"><div class="row sb"><span class="k">Available balance</span><button type="button" class="mi-eye" id="d-eye" aria-pressed="false" aria-label="Hide balances"><svg class="i1" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12c2.2-4.2 5.6-6.5 9.5-6.5s7.3 2.3 9.5 6.5c-2.2 4.2-5.6 6.5-9.5 6.5S4.7 16.2 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12c.77-1.47 1.69-2.71 2.72-3.69M9.73 5.77c.73-.18 1.49-.27 2.27-.27 3.9 0 7.3 2.3 9.5 6.5M21.5 12c-.77 1.47-1.69 2.71-2.72 3.69M14.27 18.23c-.73.18-1.49.27-2.27.27-3.9 0-7.3-2.3-9.5-6.5M12.52 14.95A3 3 0 0 1 9.05 11.48M11.48 9.05A3 3 0 0 1 14.95 12.52M4 4l16 16"/></svg></button></div><b class="mi-amt big num"><span class="v">Rp 125.400.000</span><span class="m"><span aria-hidden="true">Rp ••••••</span><span class="sr">Balance hidden</span></span></b><div class="row sb"><span class="k">Outstanding funding</span><b class="mi-amt num"><span class="v">Rp 48.250.000</span><span class="m"><span aria-hidden="true">Rp ••••••</span><span class="sr">Balance hidden</span></span></b></div></div></div>
