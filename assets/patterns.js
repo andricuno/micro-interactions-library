@@ -19,7 +19,7 @@ const TOKENS_CSS = `:root{
   --ink:light-dark(#141517,#eceef0);   --muted:light-dark(#5c6168,#a3a8ae);
   --panel:light-dark(#ffffff,#24272b); --well:light-dark(#e3e6e9,#30343a);
   --line:light-dark(#d5d8dc,#33373c);  --track:light-dark(#b9bec4,#4d5259);
-  --accent:light-dark(#ff4f00,#ff6a26);
+  --accent:light-dark(#1d6f9e,#5aa9d6);
   --ok:light-dark(#1b7f4b,#4cc489);    --ok-bg:light-dark(#e3f4ea,#173a28);
   --err:light-dark(#c4281c,#ff7b6e);   --err-bg:light-dark(#fdeceb,#3d1a17);
 }
