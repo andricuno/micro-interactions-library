@@ -1,23 +1,15 @@
 /* Brand layer, shared look with andricuno/ui-ux-law-forall. Loads after site.css.
    Type: Bricolage Grotesque (display), Geist (text), Space Mono (timing labels, numbers).
-   White page, light mode only. One colour per category ([data-c] on a card or a pattern page): shown on the category label and as a light tint
-   behind the demo, nowhere else. Demo colours still come from tokens.css. */
+   White page, light mode only. Blue category label and a light blue tint behind each demo
+   ([data-c] on a card or a pattern page). Demo colours still come from tokens.css. */
 :root{color-scheme:light;
   --bg:#ffffff;--alu:#ffffff;--stage:#f6f7f8;
   --ink:#1c1b19;--muted:#57534e;--line:#e5e5e5;
   --laut:#1d6f9e;--laut-ink:#155478;--laut-tint:#dcebf4;
   --display:"Bricolage Grotesque",Geist,system-ui,sans-serif;--mono2:"Space Mono",ui-monospace,Menlo,monospace}
 
-/* Category colours: ink shade passes WCAG AA on white and on its tint */
-[data-c]{--c:var(--muted);--t:var(--stage)}
-[data-c="Press, hover and focus"]{--c:#155478;--t:#dcebf4}
-[data-c="Buttons and actions"]{--c:#a63b25;--t:#f6e3dc}
-[data-c="Selection"]{--c:#2c3e66;--t:#e2e6f0}
-[data-c="Enter and exit"]{--c:#3d6b47;--t:#e3eedf}
-[data-c="Forms"]{--c:#865611;--t:#f6ead2}
-[data-c="Loading and progress"]{--c:#a8326e;--t:#f5dfe9}
-[data-c="Reactions and status"]{--c:#6b3f6e;--t:#eee0ee}
-[data-c="Gestures"]{--c:#7a4a2a;--t:#f0e5dc}
+/* One tint for every card (Erland, 2026-12-16): category name in blue, demo on the light blue */
+[data-c]{--c:var(--laut-ink);--t:var(--laut-tint)}
 
 /* Type */
 h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em}
