@@ -1,0 +1,31 @@
+/* Text effects page. Loads after brand.css and reuses the gallery card look. */
+.grid.te{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1100px){.grid.te{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.grid.te{grid-template-columns:minmax(0,1fr)}}
+.te .stage{aspect-ratio:16/9;min-height:0;flex:none;padding:16px 20px}
+.fx{font:800 clamp(28px,3.2vw,40px)/1.15 var(--display);letter-spacing:-.02em;color:var(--ink);text-align:center;text-wrap:balance}
+.te .cb{gap:10px}
+.te .use{margin:0}
+.aka{font-size:14px;color:var(--muted)}
+.pr{display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:#fff}
+.pr p{margin:0;font-size:14.5px;line-height:1.5}
+.pr .k{font-family:var(--mono2);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.pr .row{justify-content:space-between}
+.te details summary{cursor:pointer;font-size:14px;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:4px;min-height:36px}
+.te details summary::-webkit-details-marker{display:none}
+.te details summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform var(--dur-base) var(--ease-out)}
+.te details[open] summary svg{transform:rotate(180deg)}
+.te details pre{background:#fff;max-height:320px}
+.te .acts{margin-top:auto}
+.te .cp.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* motion switch (same pattern as the gallery) */
+.mi-switch{position:relative;width:48px;height:28px;padding:0;border:0;border-radius:14px;background:var(--track);cursor:pointer;transition:background-color var(--dur-base) var(--ease-out)}
+.mi-switch span{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#fff;transition:transform var(--dur-base) var(--ease-move)}
+.mi-switch[aria-checked=true]{background:var(--ink)}
+.mi-switch[aria-checked=true] span{transform:translateX(20px)}
+
+/* pause effects that are off screen, stop all of them when motion is off */
+.card:not(.vis) .fx,.card:not(.vis) .fx *,.card:not(.vis) .fx::before,.card:not(.vis) .fx::after,.card:not(.vis) .fx *::before{animation-play-state:paused!important}
+html.nomo .fx,html.nomo .fx *,html.nomo .fx::before,html.nomo .fx::after,html.nomo .fx *::before{animation:none!important}
+.bar .ctl{flex:none}
