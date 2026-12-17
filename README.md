@@ -57,6 +57,10 @@ Most micro-interaction collections give you the animation. This one also gives y
 | [Drag to reorder](interactions/drag-to-reorder/) | Gestures | Lists people order themselves: task queues, watchlists, saved bank accounts, dashboard widgets. |
 | [Swipe to reveal actions](interactions/swipe-actions/) | Gestures | One quick action on mobile list rows: archive a notification, mark as read, remove from watchlist. |
 
+## Text effects
+
+[`text-effects/`](https://andricuno.github.io/micro-interactions-library/text-effects/) is a second page with 28 text animations you see in videos: scramble, typewriter, blur in, karaoke captions, split-flap, glitch and more. Each one loops on its own and comes with its name, other names people search for, an English prompt you can paste into an AI or video tool, and the CSS or JS behind it. The JS effects export `draw(el, text, t)`, which paints the frame at time `t`, so you can drive them from any clock, including a Remotion frame. Effects live in `text-effects/effects.js`.
+
 ## How to use it
 
 1. **Add the tokens.** Link [`tokens.css`](tokens.css) once in your project. It holds every duration and easing curve, plus color variables you should map to your own design system.
@@ -109,6 +113,7 @@ assets/
   id.js               Bahasa Indonesia text for the gallery
   i18n.js             language switch (Bahasa by default, ?lang=en for English)
 interactions/<name>/  one self-contained folder per pattern (generated)
+text-effects/         text effects page (effects.js holds every effect)
 scripts/build.js      regenerates interactions/ and tokens.css
 ```
 
@@ -129,6 +134,7 @@ Suggestions and pull requests are welcome. A new pattern needs all the spec fiel
 - Dan Saffer, *Microinteractions* (O'Reilly), for the trigger, rules and feedback structure that every spec follows
 - Nielsen Norman Group articles on animation duration and purpose in UX
 - WCAG 2.2 success criteria 2.5.1 Pointer Gestures and 2.5.7 Dragging Movements, for the gesture fallbacks
+- Text effect names follow the terms used in [Adobe After Effects](https://helpx.adobe.com/after-effects/using/animating-text.html), [Remotion](https://www.remotion.dev/docs/text-highlights) and [Motion](https://motion.dev/docs/text-animation)
 - Inspired by [silvvrodriguez/micro-interactions-library](https://github.com/silvvrodriguez/micro-interactions-library)
 
 Names, amounts and account numbers in the demos are sample data.

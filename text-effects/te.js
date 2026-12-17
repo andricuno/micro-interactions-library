@@ -38,9 +38,26 @@ const build = (e, text) => {
     const [pre, ...w] = text.split("|");
     return `${esc(pre)}<span class="win"><span class="reel">${[...w, w[0]].map(x => `<span>${esc(x)}</span>`).join("")}</span></span>`;
   }
+  if (s === "stack") return text.split("|").map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span>`).join("");
+  if (s === "svg") return `<svg viewBox="0 0 640 150" aria-hidden="true"><text x="320" y="118" text-anchor="middle">${esc(text)}</text></svg>`;
+  if (s === "odo") {
+    const num = (+text).toLocaleString(lang === "id" ? "id-ID" : "en-US"), reel = [...Array(20)].map((_, k) => `<span>${k % 10}</span>`).join("");
+    let i = 0;
+    return "Rp\u00a0" + [...num].map(c => /\d/.test(c) ? `<span class="dg"><span class="rl" style="--d:${c};--i:${i++}">${reel}</span></span>` : `<span>${esc(c)}</span>`).join("");
+  }
+  if (s === "strike") { const [pre, a, b] = text.split("|"); return `${esc(pre)}<s>${esc(a)}</s><ins>${esc(b)}</ins>`; }
+  if (s === "under") return esc(text).replace(/\[(.+?)\]/, '<u>$1<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path pathLength="1" d="M3 13C40 6 110 3 197 9"/></svg></u>');
+  if (s === "marquee") { const run = `<span>${esc(text.repeat(2))}</span>`; return `<span class="trk">${run}${run}</span>`; }
   return esc(text);
 };
-const label = (e, text) => e.split === "slot" ? text.split("|").slice(0, 2).join("") : text.split("|")[0].replace(/[\[\]]/g, "").replace(/\n/g, " ");
+const label = (e, text) => {
+  const p = text.replace(/[\[\]]/g, "").replace(/\n/g, " ").split("|");
+  if (e.split === "slot") return p[0] + p[1];
+  if (e.split === "stack") return p.join(" ");
+  if (e.split === "strike") return p[0] + p[2];
+  if (e.split === "odo") return "Rp " + (+text).toLocaleString(lang === "id" ? "id-ID" : "en-US");
+  return p[0].trim();
+};
 const codeOf = e => e.draw ? `${e.css}\n\n// JS: paint the frame at t ms into a ${e.cycle} ms loop\nconst draw = ${e.draw.toString().replace(/^draw/, "function")};\n// run it: const t0 = performance.now();\n// (function tick(now){ draw(el, text, (now - t0) % ${e.cycle}); requestAnimationFrame(tick); })(t0);` : e.css;
 
 $("#fxcss").textContent = EFFECTS.map(e => e.css).join("\n");
@@ -81,7 +98,7 @@ $("#grid").addEventListener("click", async ev => {
 
 /* JS effects share one clock that only runs while motion is on */
 const js = EFFECTS.filter(e => e.draw).map(e => {
-  const el = $(`#${e.id} .fx`); e.setup(el);
+  const el = $(`#${e.id} .fx`); e.setup(el, e[lang.toUpperCase()].text);
   return { e, el, card: el.closest(".card"), text: e[lang.toUpperCase()].text };
 });
 const mo = $("#motion");
