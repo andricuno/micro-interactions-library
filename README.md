@@ -59,7 +59,7 @@ Most micro-interaction collections give you the animation. This one also gives y
 
 ## Text effects
 
-[`text-effects/`](https://andricuno.github.io/micro-interactions-library/text-effects/) is a second page with 28 text animations you see in videos: scramble, typewriter, blur in, karaoke captions, split-flap, glitch and more. Each one loops on its own and comes with its name, other names people search for, an English prompt you can paste into an AI or video tool, and the CSS or JS behind it. The JS effects export `draw(el, text, t)`, which paints the frame at time `t`, so you can drive them from any clock, including a Remotion frame. Effects live in `text-effects/effects.js`.
+[`text-effects/`](https://andricuno.github.io/micro-interactions-library/text-effects/) is a second page with 28 text animations you see in videos: scramble, typewriter, blur in, karaoke captions, split-flap, glitch and more. Each one loops on its own. With it you get its name, the other names people search for, an English prompt to paste into an AI or video tool, and its CSS or JS. The JS effects export `draw(el, text, t)`, which paints the frame at time `t`, so you can drive them from any clock, including a Remotion frame. Effects live in `text-effects/effects.js`.
 
 ## How to use it
 

@@ -26,6 +26,13 @@
 .mi-switch[aria-checked=true] span{transform:translateX(20px)}
 
 /* pause effects that are off screen, stop all of them when motion is off */
-.card:not(.vis) .fx,.card:not(.vis) .fx *,.card:not(.vis) .fx::before,.card:not(.vis) .fx::after,.card:not(.vis) .fx *::before{animation-play-state:paused!important}
-html.nomo .fx,html.nomo .fx *,html.nomo .fx::before,html.nomo .fx::after,html.nomo .fx *::before{animation:none!important}
+.card:not(.vis) .fx,.card:not(.vis) .fx *,.card:not(.vis) .fx::before,.card:not(.vis) .fx::after,.card:not(.vis) .fx *::before,.card:not(.vis) .fx *::after{animation-play-state:paused!important}
+html.nomo .fx,html.nomo .fx *,html.nomo .fx::before,html.nomo .fx::after,html.nomo .fx *::before,html.nomo .fx *::after{animation:none!important}
+/* word by word: with motion off, show the whole sentence instead of the last word */
+html.nomo .te-word-pop{display:block}
+html.nomo .te-word-pop .w:nth-child(n){display:inline-block;margin:0 .12em;opacity:1}
 .bar .ctl{flex:none}
+/* Phones: only five chips, so they wrap instead of scrolling, and the Motion switch stays on the last row */
+@media(max-width:600px){.bar .wrap{flex-wrap:wrap;gap:8px 6px}.bar .cats{display:contents}.bar .ctl{margin-left:auto}}
+/* Tracking expand: one column on phones, so the title can be bigger than the 22 px desktop minimum */
+@media(max-width:700px){.te .te-tracking{font-size:min(28px,7vw)}}
