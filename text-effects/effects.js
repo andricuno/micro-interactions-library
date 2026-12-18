@@ -31,11 +31,12 @@ const EFFECTS = [
   prompt: "Mask reveal: each word slides up from behind a hidden baseline mask with a smooth ease-out, staggered 90 ms per word, then slides out upward.",
   css: `.te-mask-reveal .m{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
 .te-mask-reveal .w{display:inline-block;animation:te-mask 4.2s infinite both;animation-delay:calc(var(--i) * 90ms)}
+/* words stay hidden for the last 14%, so the last word is out before the first comes back */
 @keyframes te-mask{
   0%{transform:translateY(110%);animation-timing-function:cubic-bezier(.16,1,.3,1)}
   26%{transform:none}
-  84%{transform:none;animation-timing-function:cubic-bezier(.7,0,.84,0)}
-  96%,100%{transform:translateY(-110%)}
+  76%{transform:none;animation-timing-function:cubic-bezier(.7,0,.84,0)}
+  86%,100%{transform:translateY(-110%)}
 }` },
 
 { id: "stagger-rise", name: "Stagger rise", cat: "enter", aka: "Split text, letter fade up, stagger in", split: "chars",
@@ -52,7 +53,7 @@ const EFFECTS = [
 { id: "spring-pop", name: "Spring pop", cat: "enter", aka: "Bounce in, pop in, elastic", split: "chars",
   EN: { d: "Letters pop in small and bounce to full size.", text: "Nice one!" },
   ID: { d: "Huruf muncul kecil lalu memantul ke ukuran aslinya.", text: "Mantap!" },
-  prompt: "Spring pop-in: each letter scales up from 30% with a bouncy spring overshoot (about 20%) and settles, staggered 55 ms per letter.",
+  prompt: "Spring pop-in: each letter scales up from 30% with a bouncy spring overshoot (about 15%) and settles, staggered 55 ms per letter.",
   css: `.te-spring-pop .l{display:inline-block;white-space:pre;animation:te-pop 3.6s infinite both;animation-delay:calc(var(--i) * 55ms)}
 @keyframes te-pop{
   0%{opacity:0;transform:translateY(.3em) scale(.3);animation-timing-function:${SPRING}}
@@ -65,18 +66,26 @@ const EFFECTS = [
   EN: { d: "Letters appear one by one as if someone is typing.", text: "Typing something…" },
   ID: { d: "Huruf muncul satu per satu seperti sedang diketik.", text: "Lagi ngetik…" },
   prompt: "Typewriter effect: letters appear one at a time at about 70 ms each with a slightly uneven human rhythm and a blinking cursor, hold, then backspace quickly and loop.",
-  css: `.te-typewriter .cur{display:inline-block;width:.08em;height:1em;margin-left:.04em;vertical-align:-.12em;background:currentColor;animation:te-blink 1s steps(1) infinite}
+  css: `.te-typewriter{text-align:left}
+.te-typewriter .rest{visibility:hidden}
+.te-typewriter .cur{position:relative;animation:te-blink 1s steps(1) infinite}
+.te-typewriter .cur::after{content:"";position:absolute;top:0;bottom:0;left:.04em;width:.08em;background:currentColor}
 .te-typewriter .cur.on{animation:none}
 @keyframes te-blink{50%{opacity:0}}`,
-  setup(el) { el.innerHTML = '<span class="t"></span><span class="cur"></span>'; },
+  setup(el, text) { el.innerHTML = '<span class="t"></span><span class="cur"></span><span class="rest"></span>'; el._k = -1; },
   draw(el, text, t) {
+    // the untyped rest sits in the line, hidden, so the box size and line breaks never move
     // type 70 ms a letter with a small wobble, hold, then delete at 30 ms a letter
     const n = text.length, at = i => i * 70 + (i % 3) * 18;
     const typed = at(n), hold = typed + 1600, del = hold + n * 30;
     let k = t < typed ? [...Array(n)].findIndex((_, i) => at(i + 1) > t) : n;
     if (t > hold) k = Math.max(0, n - Math.ceil((t - hold) / 30));
-    el.firstChild.textContent = text.slice(0, k);
-    el.lastChild.classList.toggle("on", t < typed || (t > hold && t < del));
+    const on = t < typed || (t > hold && t < del);
+    if (k === el._k && on === el._on) return;
+    const [a, cur, rest] = el.children;
+    if (k !== el._k) { a.textContent = text.slice(0, k); rest.textContent = text.slice(k); }
+    if (on !== el._on) cur.classList.toggle("on", on);
+    el._k = k; el._on = on;
   } },
 
 { id: "tracking", name: "Tracking expand", cat: "enter", aka: "Letter spacing, tracking out, cinematic title", split: "chars",
@@ -94,12 +103,14 @@ const EFFECTS = [
 
 { id: "word-pop", name: "Word by word", cat: "enter", aka: "Kinetic captions, one word at a time, word pop", split: "stack",
   EN: { d: "One word at a time pops onto the screen in the same spot.", text: "Don't|skip|this|video" },
-  ID: { d: "Satu kata muncul bergantian di tempat yang sama.", text: "Jangan|skip|video|ini" },
-  prompt: "Word-by-word kinetic captions: one big word at a time in the centre, each pops in with a quick spring scale (60% to 100%) and is replaced by the next after 450 ms.",
+  ID: { d: "Kata muncul satu per satu di titik yang sama.", text: "Jangan|skip|video|ini" },
+  prompt: "Word-by-word kinetic captions: one big word at a time in the center, each pops in with a quick spring scale (60% to 100%) and is replaced by the next after 450 ms.",
   css: `.te-word-pop{display:inline-grid}
 .te-word-pop .w:not(:last-child){opacity:0}
 .te-word-pop .w{grid-area:1/1;animation:te-wpop 2.4s infinite both;animation-delay:calc(var(--i) * 450ms)}
 .te-word-pop .w:nth-child(even){color:var(--laut,#1d6f9e)}
+/* no motion: show the whole sentence on one line */
+@media (prefers-reduced-motion:reduce){.te-word-pop{display:block}.te-word-pop .w:nth-child(n){display:inline-block;margin:0 .12em;opacity:1;animation:none}}
 @keyframes te-wpop{
   0%{opacity:0;transform:scale(.6);animation-timing-function:${SPRING}}
   1%{opacity:1}
@@ -112,22 +123,23 @@ const EFFECTS = [
   EN: { d: "Letters fall from above and bounce twice before they settle.", text: "Drop it" },
   ID: { d: "Huruf jatuh dari atas lalu memantul dua kali sebelum diam.", text: "Jatuh!" },
   prompt: "Drop bounce: each letter falls from above the frame with gravity, hits the baseline and bounces twice (smaller each time), staggered 60 ms per letter.",
-  css: `.te-drop-bounce .l{display:inline-block;white-space:pre;animation:te-drop 4s infinite both;animation-delay:calc(var(--i) * 60ms)}
+  css: `.te-drop-bounce .l{display:inline-block;white-space:pre;animation:te-drop 4.2s infinite both;animation-delay:calc(var(--i) * 60ms)}
+/* letters are gone for the last 600 ms, so even the last one leaves before the first drops again */
 @keyframes te-drop{
   0%{opacity:0;transform:translateY(-1.6em);animation-timing-function:cubic-bezier(.55,0,1,.45)}
   2%{opacity:1}
-  12%{transform:none;animation-timing-function:cubic-bezier(0,.55,.45,1)}
-  17%{transform:translateY(-.28em);animation-timing-function:cubic-bezier(.55,0,1,.45)}
-  22%{transform:none;animation-timing-function:cubic-bezier(0,.55,.45,1)}
-  25%{transform:translateY(-.07em);animation-timing-function:cubic-bezier(.55,0,1,.45)}
-  28%,84%{opacity:1;transform:none}
-  100%{opacity:0;transform:translateY(.3em)}
+  11.4%{transform:none;animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  16.2%{transform:translateY(-.28em);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  21%{transform:none;animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  23.8%{transform:translateY(-.07em);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  26.7%,76%{opacity:1;transform:none}
+  85.7%,100%{opacity:0;transform:translateY(.3em)}
 }` },
 
 { id: "zoom-punch", name: "Zoom punch", cat: "enter", aka: "Impact text, slam in, scale down in", split: null,
   EN: { d: "Text slams in from huge to normal size with a small kick.", text: "50% OFF" },
-  ID: { d: "Teks menghantam dari sangat besar ke ukuran normal dengan sedikit hentakan.", text: "DISKON 50%" },
-  prompt: "Zoom punch: the title slams in from 260% scale and slightly blurred to 100% in 0.35 s with a small overshoot, like an impact, then holds.",
+  ID: { d: "Teks muncul sangat besar lalu menghantam ke ukuran normal.", text: "DISKON 50%" },
+  prompt: "Zoom punch: the title slams in from 260% scale and slightly blurred to 100% in 0.4 s with a small overshoot, then holds.",
   css: `.te-zoom-punch{animation:te-punch 3.4s infinite both}
 @keyframes te-punch{
   0%{opacity:0;transform:scale(2.6);filter:blur(6px);animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}
@@ -138,7 +150,7 @@ const EFFECTS = [
 
 { id: "flip-3d", name: "3D flip", cat: "enter", aka: "Flip in, rotate in, card flip letters", split: "chars",
   EN: { d: "Letters swing up from flat like cards turning over.", text: "Flip it" },
-  ID: { d: "Huruf berayun berdiri seperti kartu yang dibalik.", text: "Dibalik" },
+  ID: { d: "Huruf yang rebah berayun berdiri seperti kartu yang dibalik.", text: "Dibalik" },
   prompt: "3D flip-in: each letter rotates on the X axis from lying flat (-95°) to upright with perspective, staggered 50 ms, then flips away upward.",
   css: `.te-flip-3d{perspective:500px}
 .te-flip-3d .l{display:inline-block;white-space:pre;transform-origin:50% 70%;backface-visibility:hidden;animation:te-flip 4s cubic-bezier(.2,.8,.2,1) infinite both;animation-delay:calc(var(--i) * 50ms)}
@@ -150,8 +162,8 @@ const EFFECTS = [
 
 { id: "clip-wipe", name: "Clip wipe", cat: "enter", aka: "Wipe reveal, linear wipe, clip path reveal", split: null,
   EN: { d: "An invisible edge sweeps across and uncovers the text.", text: "Wipe it on" },
-  ID: { d: "Tepi tak terlihat menyapu dari kiri dan membuka teksnya.", text: "Sapu ke kanan" },
-  prompt: "Clip wipe: the text is revealed by a hard vertical edge moving left to right in 0.7 s (clip-path), holds, then is wiped away to the right.",
+  ID: { d: "Teks terbuka dari kiri ke kanan oleh tepi yang tidak kelihatan.", text: "Sapu ke kanan" },
+  prompt: "Clip wipe: the text is revealed by a hard vertical edge moving left to right in 0.75 s (clip-path), holds, then is wiped away to the right.",
   css: `.te-clip-wipe{animation:te-wipe 3.8s cubic-bezier(.65,0,.35,1) infinite both}
 @keyframes te-wipe{
   0%{clip-path:inset(0 100% 0 0)}
@@ -165,19 +177,20 @@ const EFFECTS = [
   prompt: "Outline draw: the letter outlines are drawn as a stroke in 1.4 s (stroke-dashoffset), then the fill fades in, then everything fades out.",
   css: `.te-outline-draw{width:100%}
 .te-outline-draw svg{display:block;width:100%;height:auto;overflow:visible}
-.te-outline-draw text{font:800 120px "Bricolage Grotesque",sans-serif;fill:var(--ink);stroke:var(--ink);stroke-width:2;stroke-dasharray:900;animation:te-draw 4.4s infinite both}
+.te-outline-draw text{font:800 120px "Bricolage Grotesque",sans-serif;fill:var(--ink);stroke:var(--ink);stroke-width:2;paint-order:stroke;stroke-dasharray:400;animation:te-draw 4.4s infinite both}
+/* 400 is about the longest letter outline at this size, so the slowest letter finishes right at 32% */
 @keyframes te-draw{
-  0%{stroke-dashoffset:900;fill-opacity:0;opacity:1;animation-timing-function:cubic-bezier(.4,0,.2,1)}
-  38%{stroke-dashoffset:0;fill-opacity:0}
-  52%,86%{stroke-dashoffset:0;fill-opacity:1;opacity:1}
+  0%{stroke-dashoffset:400;fill-opacity:0;opacity:1;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+  32%{stroke-dashoffset:0;fill-opacity:0}
+  46%,86%{stroke-dashoffset:0;fill-opacity:1;opacity:1}
   100%{opacity:0}
 }` },
 
 /* ---------- Swap ---------- */
 { id: "scramble", name: "Scramble", cat: "swap", aka: "Decode, text shuffle, hacker text", cycle: 4400, still: 2000,
   EN: { d: "Letters flicker through random characters and lock in from left to right.", text: "ACCESS GRANTED" },
-  ID: { d: "Huruf berganti acak lalu terkunci satu per satu dari kiri.", text: "AKSES DITERIMA" },
-  prompt: "Scramble text reveal: each letter cycles through random characters, then locks into the final letter from left to right, about 50 ms apart. Monospace font so the width never jumps.",
+  ID: { d: "Huruf berganti acak lalu berhenti satu per satu dari kiri.", text: "AKSES DITERIMA" },
+  prompt: "Scramble text reveal: each letter cycles through random characters, then locks into the final letter from left to right, about 50 ms apart. Use a monospace font so the width never jumps.",
   css: `.te-scramble{font-family:"Space Mono",ui-monospace,monospace;font-weight:700;letter-spacing:0}
 .te-scramble .r{color:var(--laut,#1d6f9e)}`,
   setup(el) { el.innerHTML = ""; },
@@ -193,27 +206,29 @@ const EFFECTS = [
       else if (t >= lockAt && t <= gone) h += c;
       else h += '<span class="r">' + G[(i * 7 + tick * 13) % G.length] + "</span>";
     }
-    el.innerHTML = h;
+    if (h !== el._h) el.innerHTML = el._h = h; // only touch the DOM when a glyph or lock changed
   } },
 
 { id: "text-morph", name: "Text morph", cat: "swap", aka: "Morphing text, gooey text, liquid swap", cycle: 6900, still: 0,
   EN: { d: "One word melts into the next.", text: "fast|clear|alive" },
-  ID: { d: "Satu kata meleleh pelan lalu berubah jadi kata berikutnya.", text: "cepat|jelas|hidup" },
+  ID: { d: "Kata meleleh pelan lalu berubah jadi kata berikutnya.", text: "cepat|jelas|hidup" },
   prompt: "Morphing text: one word melts into the next with a gooey blur crossfade (alpha threshold filter), 0.8 s per change, holding each word for 1.5 s, looping through three words.",
   css: `.te-text-morph{position:relative;display:inline-grid;filter:url(#te-goo)}
 .te-text-morph span{grid-area:1/1;text-align:center}
-/* SVG on the page: <filter id="te-goo"><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"/></filter> */`,
-  setup(el) { el.innerHTML = '<span></span><span></span>'; },
+/* SVG on the page: <filter id="te-goo"><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"/></filter> */`,
+  setup(el) { el.innerHTML = '<span></span><span></span>'; el._i = el._f = -1; },
   draw(el, text, t) {
     // each word holds 1.5 s, then melts into the next over 0.8 s
     const W = text.split("|"), step = 2300, morph = 800;
     const i = Math.floor(t / step) % W.length, f = Math.max(0, (t % step - (step - morph)) / morph);
+    if (i === el._i && f === el._f) return;
     const [a, b] = el.children;
-    a.textContent = W[i]; b.textContent = W[(i + 1) % W.length];
-    const blur = x => x <= 0 ? 100 : Math.min(8 / x - 8, 100);
-    a.style.filter = `blur(${blur(1 - f)}px)`; a.style.opacity = Math.pow(1 - f, .4);
-    b.style.filter = `blur(${blur(f)}px)`; b.style.opacity = Math.pow(f, .4);
+    if (i !== el._i) { a.textContent = W[i]; b.textContent = W[(i + 1) % W.length]; }
+    const blur = x => x <= 0 ? 8 : Math.min(8 / x - 8, 8); // capped at 8 px so the merged shape stays thin and short
+    a.style.filter = `blur(${blur(1 - f)}px)`; a.style.opacity = 1 - f;
+    b.style.filter = `blur(${blur(f)}px)`; b.style.opacity = f;
     el.style.filter = f > 0 ? "url(#te-goo)" : "none";
+    el._i = i; el._f = f;
   } },
 
 { id: "count-up", name: "Count up", cat: "swap", aka: "Counting number, number ticker, rolling counter", cycle: 4200, still: 2000,
@@ -226,14 +241,15 @@ const EFFECTS = [
     // ease-out (expo) from 0 to the target in 1.6 s, hold, fade out in the last 0.4 s
     const to = +text, d = 1600, p = Math.min(t / d, 1), e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
     const loc = document.documentElement.lang === "id" ? "id-ID" : "en-US";
-    el.textContent = "Rp " + Math.round(to * e).toLocaleString(loc);
-    el.style.opacity = Math.min(1, t / 150, (4200 - t) / 400);
+    const s = "Rp " + Math.round(to * e).toLocaleString(loc), o = Math.max(0, Math.min(1, t / 150, (4200 - t) / 400)).toFixed(3);
+    if (s !== el._s) el.textContent = el._s = s;
+    if (o !== el._o) el.style.opacity = el._o = o;
   } },
 
 { id: "slot-roll", name: "Slot roll", cat: "swap", aka: "Rotating words, word carousel, vertical text loop", split: "slot",
   EN: { d: "The last word rolls up and swaps like a slot machine.", text: "Make |videos|posts|ads|slides" },
   ID: { d: "Kata terakhir berputar ke atas lalu berganti seperti mesin slot.", text: "Bikin |video|konten|iklan|slide" },
-  prompt: "Slot roll text: a fixed first word, and the last word rolls up vertically to the next word with a springy ease, holding each word for 1 s, looping through four words.",
+  prompt: "Slot roll text: the first word stays fixed while the last word rolls up vertically to the next word with a springy ease, holding each word for 1 s, looping through four words.",
   css: `.te-slot-roll .win{display:inline-block;height:1.2em;overflow:hidden;vertical-align:bottom;text-align:left}
 .te-slot-roll .reel{display:flex;flex-direction:column;color:var(--laut,#1d6f9e);animation:te-slot 6s infinite}
 .te-slot-roll .reel span{height:1.2em;line-height:1.2}
@@ -249,19 +265,19 @@ const EFFECTS = [
   EN: { d: "Each digit rolls up like a car's odometer.", text: "1284900" },
   ID: { d: "Setiap digit berputar ke atas seperti odometer mobil.", text: "1284900" },
   prompt: "Odometer roll: each digit is a vertical reel that spins up through 0-9 and stops on its value, digits staggered 70 ms, ease-out, tabular figures.",
-  css: `.te-odometer{display:inline-flex;font-variant-numeric:tabular-nums}
+  css: `.te-odometer{display:inline-flex;font-variant-numeric:tabular-nums;animation:te-odofade 4.2s infinite both}
 .te-odometer .dg{display:inline-block;height:1.15em;overflow:hidden}
 .te-odometer .rl{display:flex;flex-direction:column;line-height:1.15;transform:translateY(calc((var(--d) + 10) * -1.15em));animation:te-odo 4.2s infinite both;animation-delay:calc(var(--i) * 70ms)}
+/* reels wait at 0 for the first 12% so every digit (70 ms apart) has restarted before the number fades in */
 @keyframes te-odo{
-  0%{opacity:0;transform:translateY(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}
-  3%{opacity:1}
-  40%,86%{opacity:1;transform:translateY(calc((var(--d) + 10) * -1.15em))}
-  100%{opacity:0;transform:translateY(calc((var(--d) + 10) * -1.15em))}
-}` },
+  0%,12%{transform:translateY(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+  50%,100%{transform:translateY(calc((var(--d) + 10) * -1.15em))}
+}
+@keyframes te-odofade{0%,12%{opacity:0}15%,86%{opacity:1}97%,100%{opacity:0}}` },
 
-{ id: "split-flap", name: "Split-flap", cat: "swap", aka: "Flip board, airport departure board, Solari board", cycle: 4600, still: 2400,
+{ id: "split-flap", name: "Split-flap", cat: "swap", aka: "Flip board, airport departure board, Solari board", cycle: 4400, still: 2400,
   EN: { d: "Tiles flip through letters until each lands on the right one.", text: "JKT 19:45" },
-  ID: { d: "Ubin membalik huruf demi huruf sampai berhenti di huruf yang benar.", text: "JKT 19:45" },
+  ID: { d: "Keping huruf terus membalik sampai berhenti di huruf yang benar.", text: "JKT 19:45" },
   prompt: "Split-flap board: each character sits on a dark tile that flips through the alphabet every 70 ms until it lands on its letter, tiles staggered 40 ms, like an airport departure board.",
   css: `.te-split-flap{display:inline-flex;gap:.08em;font:700 clamp(20px,2.4vw,30px)/1 "Space Mono",ui-monospace,monospace}
 .te-split-flap b{display:inline-grid;place-items:center;width:1.05em;height:1.45em;border-radius:.14em;background:#1c1b19;color:#fff;font-weight:700;box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)}
@@ -269,31 +285,38 @@ const EFFECTS = [
 .te-split-flap b.sp{background:none}`,
   setup(el, text) { el.innerHTML = [...text].map(c => c === " " ? '<b class="sp"><i></i></b>' : "<b><i></i></b>").join(""); },
   draw(el, text, t) {
-    // tile i starts at i*40 ms and flips every 70 ms through the alphabet until it reaches its letter
+    // tile i starts blank at i*40 ms and flips every 70 ms through the alphabet until it reaches its letter;
+    // at the end each tile flips on through 3 more glyphs to blank
     const G = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:", F = 70, out = 3600;
     [...text].forEach((c, i) => {
-      const i_ = el.children[i].firstChild, flips = 6 + (i * 5) % 9, s = (t - i * 40) / F;
+      const i_ = el.children[i].firstChild, flips = 6 + (i * 5) % 9, s = (t - i * 40) / F, e = (t - out - i * 30) / F;
       let ch = c, sq = 1;
       if (c !== " ") {
-        if (t > out + i * 30) ch = " ";
-        else if (s < flips) {
-          const k = Math.max(0, Math.floor(s));
+        if (s < 0 || e >= 3) ch = " ";
+        else if (e >= 0) {
+          const k = Math.floor(e);
+          ch = G[(G.indexOf(c) + 1 + k) % G.length];
+          sq = 1 - .7 * Math.sin(Math.PI * (e - k));
+        } else if (s < flips) {
+          const k = Math.floor(s);
           ch = G[(G.indexOf(c) - (flips - k) + G.length * 4) % G.length];
-          sq = 1 - .7 * Math.sin(Math.PI * Math.max(0, s - k));
+          sq = 1 - .7 * Math.sin(Math.PI * (s - k));
         }
       }
-      i_.textContent = ch; i_.style.transform = `scaleY(${sq.toFixed(3)})`;
+      const tr = `scaleY(${sq.toFixed(3)})`;
+      if (i_._ch !== ch) { i_.textContent = ch; i_._ch = ch; }
+      if (i_._tr !== tr) { i_.style.transform = tr; i_._tr = tr; }
     });
   } },
 
 { id: "strike-swap", name: "Strikethrough swap", cat: "swap", aka: "Price drop, crossed out text, correction", split: "strike",
   EN: { d: "A line crosses out the old word and the new one pops in next to it.", text: "Only |$99|$49" },
   ID: { d: "Garis mencoret kata lama lalu kata baru muncul di sebelahnya.", text: "Cuma |Rp 99 rb|Rp 49 rb" },
-  prompt: "Strikethrough swap: a line draws across the old price from left to right in 0.4 s, the old price fades to grey, then the new price pops in next to it with a small spring.",
+  prompt: "Strikethrough swap: a line draws across the old price from left to right in 0.4 s, the old price fades to gray, then the new price pops in next to it with a small spring.",
   css: `.te-strike-swap s{position:relative;text-decoration:none;color:#a8a29e;white-space:nowrap;animation:te-old 4.4s infinite both}
 .te-strike-swap s::after{content:"";position:absolute;left:-.06em;right:-.06em;top:52%;height:.09em;border-radius:.05em;background:var(--err,#c4281c);transform-origin:0 50%;animation:te-line 4.4s cubic-bezier(.65,0,.35,1) infinite both}
 .te-strike-swap ins{display:inline-block;margin-left:.25em;text-decoration:none;white-space:nowrap;color:var(--laut,#1d6f9e);animation:te-new 4.4s infinite both}
-@keyframes te-line{0%,14%{transform:scaleX(0)}26%,100%{transform:scaleX(1)}}
+@keyframes te-line{0%,14%{transform:scaleX(0)}23%,100%{transform:scaleX(1)}}
 @keyframes te-old{0%,22%{color:var(--ink)}34%,100%{color:#a8a29e}}
 @keyframes te-new{
   0%,30%{opacity:0;transform:translateY(.2em) scale(.7);animation-timing-function:${SPRING}}
@@ -302,13 +325,13 @@ const EFFECTS = [
   100%{opacity:0;transform:none}
 }
 .te-strike-swap{animation:te-fadeout 4.4s infinite both}
-@keyframes te-fadeout{0%,86%{opacity:1}97%,100%{opacity:0}}` },
+@keyframes te-fadeout{0%{opacity:0}4%,86%{opacity:1}97%,100%{opacity:0}}` },
 
 /* ---------- Emphasis ---------- */
 { id: "highlighter", name: "Highlighter wipe", cat: "stress", aka: "Marker highlight, text highlight sweep", split: "mark",
   EN: { d: "A marker stroke sweeps behind the words you want to stress.", text: "This part [matters most]" },
   ID: { d: "Stabilo menyapu di belakang kata yang mau kamu tekankan.", text: "Bagian ini [paling penting]" },
-  prompt: "Highlighter wipe: a yellow marker bar sweeps left to right behind the key phrase in 0.8 s, covering the lower 60% of the letters, then wipes away to the right.",
+  prompt: "Highlighter wipe: a yellow marker bar sweeps left to right behind the key phrase in 0.9 s, covering the lower 60% of the letters, then wipes away to the right.",
   css: `.te-highlighter mark{position:relative;z-index:0;background:none;color:inherit;white-space:nowrap}
 .te-highlighter mark::before{content:"";position:absolute;z-index:-1;inset:.42em -.1em .02em;border-radius:.12em;background:#ffd84d;transform-origin:0 50%;animation:te-hl 4.4s cubic-bezier(.65,0,.35,1) infinite both}
 @keyframes te-hl{
@@ -320,18 +343,21 @@ const EFFECTS = [
 
 { id: "karaoke", name: "Karaoke captions", cat: "stress", aka: "Word-by-word captions, active word highlight, TikTok captions", split: "words",
   EN: { d: "Each word lights up as it's spoken, like captions on short videos.", text: "Guess how much this costs" },
-  ID: { d: "Kata menyala bergantian mengikuti suara seperti caption di video pendek.", text: "Coba tebak berapa harganya" },
-  prompt: "Karaoke-style captions: the full sentence stays on screen in grey, and each word lights up with a coloured pill and a slight scale-up in time with the voice (about 400 ms per word), then stays dark.",
-  css: `.te-karaoke .w{display:inline-block;padding:0 .12em;margin:0 -.09em;border-radius:.2em;color:var(--ink);animation:te-kar 4.8s cubic-bezier(.2,.8,.2,1) infinite both;animation-delay:calc(var(--i) * 400ms)}
+  ID: { d: "Kata menyala satu per satu mengikuti suara seperti teks di video pendek.", text: "Coba tebak berapa harganya" },
+  prompt: "Karaoke-style captions: the full sentence stays on screen in gray, and each word lights up with a colored pill and a slight scale-up in time with the voice (about 400 ms per word) and stays dark once spoken. At the end the whole sentence fades back to gray together.",
+  css: `.te-karaoke{animation:te-karback 4.8s infinite}
+.te-karaoke .w{display:inline-block;padding:0 .12em;margin:0 -.09em;border-radius:.2em;color:var(--ink);animation:te-kar 4.8s cubic-bezier(.2,.8,.2,1) infinite both;animation-delay:calc(var(--i) * 400ms)}
+/* a lit word takes its colour from the sentence, so all words go back to grey together at the end */
 @keyframes te-kar{
   0%{color:#a8a29e;background:transparent;transform:none}
   2%,7%{color:#fff;background:var(--laut,#1d6f9e);transform:scale(1.1)}
-  11%,66%{color:var(--ink);background:transparent;transform:none}
-  74%,100%{color:#a8a29e}
-}` },
+  11%,66%{color:inherit;background:transparent;transform:none}
+  66.01%,100%{color:#a8a29e}
+}
+@keyframes te-karback{0%,58%{color:var(--ink)}64%,100%{color:#a8a29e}}` },
 
-{ id: "gradient-sweep", name: "Gradient sweep", cat: "stress", aka: "Animated gradient text, colour flow, shine", split: null,
-  EN: { d: "A colour gradient flows across the letters.", text: "Limited edition" },
+{ id: "gradient-sweep", name: "Gradient sweep", cat: "stress", aka: "Animated gradient text, color flow, shine", split: null,
+  EN: { d: "A color gradient flows across the letters.", text: "Limited edition" },
   ID: { d: "Gradasi warna mengalir melintasi huruf.", text: "Edisi terbatas" },
   prompt: "Gradient sweep: the text fill is a blue to magenta to amber gradient that slides slowly from left to right, looping every 3 s with no visible seam.",
   css: `.te-gradient-sweep{background:linear-gradient(90deg,#1d6f9e,#c2185b,#e8a33d,#1d6f9e) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:te-sweep 3s linear infinite}
@@ -340,19 +366,20 @@ const EFFECTS = [
 { id: "underline-draw", name: "Underline draw", cat: "stress", aka: "Hand-drawn underline, swoosh underline, scribble", split: "under",
   EN: { d: "A hand-drawn line swooshes under the words that matter.", text: "It's [actually free]" },
   ID: { d: "Garis seperti coretan tangan melintas di bawah kata yang penting.", text: "Ini [beneran gratis]" },
-  prompt: "Underline draw: a hand-drawn curved underline in the accent colour draws itself under the key phrase from left to right in 0.6 s, holds, then fades.",
+  prompt: "Underline draw: a hand-drawn curved underline in the accent color draws itself under the key phrase from left to right in 0.6 s, holds, then fades.",
   css: `.te-underline-draw u{position:relative;text-decoration:none;white-space:nowrap}
-.te-underline-draw u svg{position:absolute;left:-.05em;width:calc(100% + .1em);height:.32em;bottom:-.18em;overflow:visible}
-.te-underline-draw path{fill:none;stroke:var(--laut,#1d6f9e);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:te-under 4s infinite both}
+.te-underline-draw u svg{position:absolute;left:-.05em;width:calc(100% + .1em);height:.32em;bottom:-.18em;overflow:visible;animation:te-under 4s infinite both}
+/* the svg stretches to the phrase, so the stroke is non-scaling and a clip wipe draws it */
+.te-underline-draw path{fill:none;stroke:var(--laut,#1d6f9e);stroke-width:.09em;stroke-linecap:round;vector-effect:non-scaling-stroke}
 @keyframes te-under{
-  0%,10%{stroke-dashoffset:1;opacity:1;animation-timing-function:cubic-bezier(.65,0,.35,1)}
-  28%,84%{stroke-dashoffset:0;opacity:1}
-  98%,100%{stroke-dashoffset:0;opacity:0}
+  0%,10%{clip-path:inset(-100% 100% -100% -10%);opacity:1;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+  25%,84%{clip-path:inset(-100% -10% -100% -10%);opacity:1}
+  98%,100%{clip-path:inset(-100% -10% -100% -10%);opacity:0}
 }` },
 
 { id: "shimmer", name: "Shimmer", cat: "stress", aka: "Glint, shine sweep, light sweep", split: null,
   EN: { d: "A band of light glides across the text now and then.", text: "Premium account" },
-  ID: { d: "Seberkas cahaya lewat di atas teks sesekali.", text: "Akun Premium" },
+  ID: { d: "Sesekali seberkas cahaya lewat di atas teks.", text: "Akun Premium" },
   prompt: "Shimmer: a soft band of light glides across the text from left to right in 1.2 s, then rests for 1.3 s before the next pass, looping.",
   css: `.te-shimmer{background:linear-gradient(110deg,var(--ink) 42%,#7cc0e8 50%,var(--ink) 58%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:te-shim 2.5s infinite}
 @keyframes te-shim{
@@ -362,15 +389,15 @@ const EFFECTS = [
 
 { id: "shake", name: "Shake", cat: "stress", aka: "Error shake, wiggle, jitter", split: null,
   EN: { d: "Text shakes side to side briefly to say something went wrong.", text: "Wrong PIN" },
-  ID: { d: "Teks bergetar ke kiri dan kanan sebentar untuk menandai ada yang salah.", text: "PIN salah" },
+  ID: { d: "Teks bergetar ke kiri dan kanan sebentar sebagai tanda ada yang salah.", text: "PIN salah" },
   prompt: "Shake: the text shakes horizontally for 0.4 s with decreasing strength (about 10 px, then smaller), in red, then rests for 2 s before shaking again.",
   css: `.te-shake{color:var(--err,#c4281c);animation:te-shake 2.4s ease-in-out infinite}
 @keyframes te-shake{
   0%,60%{transform:none}
-  63%{transform:translateX(-.14em) rotate(-1deg)}
-  66%{transform:translateX(.12em) rotate(1deg)}
-  69%{transform:translateX(-.09em)}
-  72%{transform:translateX(.06em)}
+  63%{transform:translateX(-.25em) rotate(-1deg)}
+  66%{transform:translateX(.19em) rotate(1deg)}
+  69%{transform:translateX(-.13em)}
+  72%{transform:translateX(.08em)}
   75%{transform:translateX(-.03em)}
   78%,100%{transform:none}
 }` },
@@ -384,13 +411,13 @@ const EFFECTS = [
 @keyframes te-wave{from{transform:translateY(.12em)}to{transform:translateY(-.12em)}}` },
 
 { id: "glitch", name: "Glitch", cat: "loop", aka: "RGB split, chromatic aberration, signal glitch", split: "glitch",
-  EN: { d: "Text jolts and splits into colour channels like a bad signal.", text: "SIGNAL LOST" },
+  EN: { d: "Text jolts and splits into colored copies like a bad signal.", text: "SIGNAL LOST" },
   ID: { d: "Teks tersentak dan warnanya pecah sesaat seperti sinyal rusak.", text: "SINYAL HILANG" },
-  prompt: "Glitch text: calm for 2 s, then a 0.4 s burst of RGB split (cyan and magenta copies offset a few pixels) with horizontal slices jumping sideways, looping.",
+  prompt: "Glitch text: calm for about 2.3 s, then a 0.3 s burst of RGB split (cyan and magenta copies offset a few pixels) with horizontal slices jumping sideways, looping.",
   css: `.te-glitch{position:relative;display:inline-block}
 .te-glitch::before,.te-glitch::after{content:attr(data-text);position:absolute;inset:0;opacity:0;mix-blend-mode:multiply}
 .te-glitch::before{color:#00b3c7;animation:te-gl 2.6s steps(1) infinite}
-.te-glitch::after{color:#e0218a;animation:te-gl 2.6s steps(1) infinite reverse}
+.te-glitch::after{color:#e0218a;animation:te-gl2 2.6s steps(1) infinite}
 .te-glitch{animation:te-jolt 2.6s steps(1) infinite}
 @keyframes te-gl{
   0%,80%{opacity:0;transform:none;clip-path:inset(0)}
@@ -400,6 +427,14 @@ const EFFECTS = [
   91%{opacity:1;transform:translate(3px,1px);clip-path:inset(0 0 70% 0)}
   94%,100%{opacity:0;transform:none;clip-path:inset(0)}
 }
+@keyframes te-gl2{
+  0%,80%{opacity:0;transform:none;clip-path:inset(0)}
+  82%{opacity:1;transform:translate(4px,-1px);clip-path:inset(55% 0 10% 0)}
+  85%{opacity:1;transform:translate(-5px,1px);clip-path:inset(8% 0 60% 0)}
+  88%{opacity:1;transform:translate(3px,0);clip-path:inset(35% 0 30% 0)}
+  91%{opacity:1;transform:translate(-3px,-1px);clip-path:inset(70% 0 0 0)}
+  94%,100%{opacity:0;transform:none;clip-path:inset(0)}
+}
 @keyframes te-jolt{0%,81%{transform:none}83%{transform:translateX(3px) skewX(-6deg)}87%{transform:translateX(-2px)}90%{transform:skewX(4deg)}93%,100%{transform:none}}` },
 
 { id: "marquee", name: "Marquee", cat: "loop", aka: "News ticker, scrolling text, crawl", split: "marquee",
@@ -407,7 +442,7 @@ const EFFECTS = [
   ID: { d: "Sebaris teks terus bergeser ke samping seperti running text berita.", text: "PROMO GAJIAN • GRATIS ONGKIR • " },
   prompt: "Marquee ticker: one line of uppercase text scrolls from right to left at a steady speed with no gap or jump, edges fading out, looping forever.",
   css: `.te-marquee{width:100%;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.te-marquee .trk{display:inline-flex;animation:te-marq 12s linear infinite}
-.te-marquee .trk span{padding-right:0}
+.te-marquee .tape{display:inline-flex;animation:te-marq 12s linear infinite}
+.te-marquee .tape span{white-space:pre}
 @keyframes te-marq{to{transform:translateX(-50%)}}` }
 ];

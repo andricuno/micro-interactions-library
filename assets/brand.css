@@ -24,12 +24,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible,.
 .top{background:var(--bg)}
 .band.top{padding-top:20px}
 .site-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:clamp(32px,6vw,72px)}
-.site-top a.home{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.01em;text-decoration:none}
+.site-top a.home{white-space:nowrap;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.01em;text-decoration:none}
 .site-top a.home i{font-style:normal;color:var(--laut)}
 .site-r{display:flex;align-items:center;gap:16px}
-.sis{font-size:15px;font-weight:500;color:var(--muted);text-decoration:none}
+.sis{white-space:nowrap;font-size:15px;font-weight:500;color:var(--muted);text-decoration:none}
 @media (hover:hover){.sis:hover{color:var(--ink);text-decoration:underline}}
-.lang{margin:0;padding:0;gap:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.lang{flex:none;margin:0;padding:0;gap:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .lang a{display:inline-grid;place-items:center;height:44px;min-width:52px;padding:0 12px;border-radius:0;font-size:14px;font-weight:600;color:#5f6368}
 .lang a[aria-current]{background:var(--ink);color:#fff}
 .head p{font-size:18px;color:var(--ink);max-width:56ch}
@@ -47,6 +47,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible,.
 .chip{border-width:2px;font-weight:500}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .bar .mi-switch[aria-checked=true]{background:var(--ink)}
+/* Phones: the chip row scrolls sideways, so fade its right edge to show there is more */
+@media (max-width:600px){.cats{padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}}
 
 /* Cards: grey number, category name in its colour, name in display type, demo on the category tint */
 .card{border:0;border-radius:24px;background:var(--stage)}
@@ -69,9 +71,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible,.
 .dr i{background:var(--laut)}
 footer,.foot{color:var(--muted)}
 
+/* Phones: the external link goes, so wordmark, sister page and language fit on one line */
+@media (max-width:480px){.site-r .sis+.sis{display:none}}
 @media (max-width:600px){
   .site-r{gap:10px}
   .sis{font-size:14px}
+  .lang a{min-width:44px;padding:0 10px}
   .head .cp{height:48px;padding:0 16px;font-size:15px}
   .ch{padding:16px 16px 12px}.card .stage{margin:0 10px}.cb{padding:14px 16px 18px}
 }

@@ -7,7 +7,7 @@ const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const UI = {
   id: { all: "Semua", aka: "Nama lain", copy: "Salin prompt", copied: "Tersalin", blocked: "Tidak bisa menyalin. Pilih teksnya lalu salin.", code: "Lihat kode", count: "{n} efek", motion: "Gerak" },
-  en: { all: "All", aka: "Also called", copy: "Copy prompt", copied: "Copied", blocked: "Copying is blocked. Select the text instead.", code: "Show code", count: "{n} effects", motion: "Motion" }
+  en: { all: "All", aka: "Also called", copy: "Copy prompt", copied: "Copied", blocked: "Couldn't copy. Select the text and copy it yourself.", code: "Show code", count: "{n} effects", motion: "Motion" }
 }[lang];
 
 /* static text: English in the HTML, Bahasa in data-id */
@@ -47,7 +47,7 @@ const build = (e, text) => {
   }
   if (s === "strike") { const [pre, a, b] = text.split("|"); return `${esc(pre)}<s>${esc(a)}</s><ins>${esc(b)}</ins>`; }
   if (s === "under") return esc(text).replace(/\[(.+?)\]/, '<u>$1<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path pathLength="1" d="M3 13C40 6 110 3 197 9"/></svg></u>');
-  if (s === "marquee") { const run = `<span>${esc(text.repeat(2))}</span>`; return `<span class="trk">${run}${run}</span>`; }
+  if (s === "marquee") { const run = `<span>${esc(text.repeat(2))}</span>`; return `<span class="tape">${run}${run}</span>`; }
   return esc(text);
 };
 const label = (e, text) => {
@@ -56,6 +56,7 @@ const label = (e, text) => {
   if (e.split === "stack") return p.join(" ");
   if (e.split === "strike") return p[0] + p[2];
   if (e.split === "odo") return "Rp " + (+text).toLocaleString(lang === "id" ? "id-ID" : "en-US");
+  if (e.draw && p.length > 1) return p.join(", ");
   return p[0].trim();
 };
 const codeOf = e => e.draw ? `${e.css}\n\n// JS: paint the frame at t ms into a ${e.cycle} ms loop\nconst draw = ${e.draw.toString().replace(/^draw/, "function")};\n// run it: const t0 = performance.now();\n// (function tick(now){ draw(el, text, (now - t0) % ${e.cycle}); requestAnimationFrame(tick); })(t0);` : e.css;
