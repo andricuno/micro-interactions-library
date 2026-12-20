@@ -56,6 +56,12 @@
       a.href = "?lang=" + a.dataset.lang + location.hash;
       a.dataset.lang === lang ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
     });
+    // Links to the sister site carry English along; Bahasa is the default on both sites.
+    document.querySelectorAll("a[data-keep-lang]").forEach(a => {
+      const u = new URL(a.getAttribute("href"), location.href);
+      if (lang === "en") u.searchParams.set("lang", "en");
+      a.href = u.href;
+    });
     // The static <title> is Bahasa; English comes from <html data-title-en>.
     if (lang === "en" && document.documentElement.dataset.titleEn) document.title = document.documentElement.dataset.titleEn;
     if (!on) return;

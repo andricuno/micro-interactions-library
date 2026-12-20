@@ -27,7 +27,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible,.
 .site-top a.home{white-space:nowrap;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.01em;text-decoration:none}
 .site-top a.home i{font-style:normal;color:var(--laut)}
 .site-r{display:flex;align-items:center;gap:16px}
-.sis{white-space:nowrap;font-size:15px;font-weight:500;color:var(--muted);text-decoration:none}
+.sis{font-size:15px;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap}
+.site-top a.home{white-space:nowrap}
 @media (hover:hover){.sis:hover{color:var(--ink);text-decoration:underline}}
 .lang{flex:none;margin:0;padding:0;gap:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .lang a{display:inline-grid;place-items:center;height:44px;min-width:52px;padding:0 12px;border-radius:0;font-size:14px;font-weight:600;color:#5f6368}
@@ -71,8 +72,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.chip:focus-visible,.
 .dr i{background:var(--laut)}
 footer,.foot{color:var(--muted)}
 
-/* Phones: the external link goes, so wordmark, sister page and language fit on one line */
-@media (max-width:480px){.site-r .sis+.sis{display:none}}
+/* small phones: wordmark and language switch on the first line, site links on the second */
+@media (max-width:420px){
+  .site-top{flex-wrap:wrap;justify-content:flex-start;row-gap:12px;column-gap:16px}
+  .site-r{display:contents}
+  .site-r .lang{order:1;margin-left:auto}
+  .site-top::after{content:"";order:2;flex-basis:100%;height:0}
+  .site-r .sis{order:3}
+}
+
 @media (max-width:600px){
   .site-r{gap:10px}
   .sis{font-size:14px}
