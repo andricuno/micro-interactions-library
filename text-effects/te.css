@@ -36,3 +36,5 @@ html.nomo .te-word-pop .w:nth-child(n){display:inline-block;margin:0 .12em;opaci
 @media(max-width:600px){.bar .wrap{flex-wrap:wrap;gap:8px 6px}.bar .cats{display:contents}.bar .ctl{margin-left:auto}}
 /* Tracking expand: one column on phones, so the title can be bigger than the 22 px desktop minimum */
 @media(max-width:700px){.te .te-tracking{font-size:min(28px,7vw)}}
+.why{margin:0;font-size:15px;line-height:1.5}
+.why b{display:block;font-size:13px;font-weight:500;color:var(--laut-ink,#155478)}

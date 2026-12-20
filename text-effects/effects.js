@@ -15,8 +15,8 @@ const CATS = {
 const EFFECTS = [
 /* ---------- Enter ---------- */
 { id: "blur-in", name: "Blur in", cat: "enter", aka: "Focus in, defocus reveal", split: "words",
-  EN: { d: "Words come into focus from a soft blur.", text: "Slowly coming into focus" },
-  ID: { d: "Kata muncul dari buram sampai tajam.", text: "Pelan-pelan jadi jelas" },
+  EN: { d: "Words come into focus from a soft blur.", u: "Calm or emotional openings where the words should settle in slowly.", text: "Slowly coming into focus" },
+  ID: { d: "Kata muncul dari buram sampai tajam.", u: "Pembuka yang tenang atau emosional saat kata perlu masuk pelan-pelan.", text: "Pelan-pelan jadi jelas" },
   prompt: "Blur-in text: each word fades in from a 14 px blur and 106% scale to sharp, staggered 120 ms per word, ease-out.",
   css: `.te-blur-in .w{display:inline-block;animation:te-blur 4.2s cubic-bezier(.2,.8,.2,1) infinite both;animation-delay:calc(var(--i) * 120ms)}
 @keyframes te-blur{
@@ -26,8 +26,8 @@ const EFFECTS = [
 }` },
 
 { id: "mask-reveal", name: "Mask reveal", cat: "enter", aka: "Line reveal, slide up reveal", split: "mask",
-  EN: { d: "Words slide up from behind an invisible line.", text: "Rising from\nbehind the line" },
-  ID: { d: "Kata naik dari balik garis yang tidak kelihatan.", text: "Naik dari\nbalik garis" },
+  EN: { d: "Words slide up from behind an invisible line.", u: "Clean, premium-looking titles and section headings in brand or product videos.", text: "Rising from\nbehind the line" },
+  ID: { d: "Kata naik dari balik garis yang tidak kelihatan.", u: "Judul dan pembatas bagian yang rapi dan terkesan mahal di video brand atau produk.", text: "Naik dari\nbalik garis" },
   prompt: "Mask reveal: each word slides up from behind a hidden baseline mask with a smooth ease-out, staggered 90 ms per word, then slides out upward.",
   css: `.te-mask-reveal .m{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
 .te-mask-reveal .w{display:inline-block;animation:te-mask 4.2s infinite both;animation-delay:calc(var(--i) * 90ms)}
@@ -40,8 +40,8 @@ const EFFECTS = [
 }` },
 
 { id: "stagger-rise", name: "Stagger rise", cat: "enter", aka: "Split text, letter fade up, stagger in", split: "chars",
-  EN: { d: "Letters rise and fade in one after another.", text: "One by one" },
-  ID: { d: "Huruf naik dan muncul bergiliran dengan jeda kecil.", text: "Satu per satu" },
+  EN: { d: "Letters rise and fade in one after another.", u: "Friendly titles and subtitles that should enter softly but still feel alive.", text: "One by one" },
+  ID: { d: "Huruf naik dan muncul bergiliran dengan jeda kecil.", u: "Judul dan subjudul yang ramah saat teks perlu masuk lembut tapi tetap hidup.", text: "Satu per satu" },
   prompt: "Staggered letter rise: split the text into letters, each fades in while moving up 0.5 em, 40 ms apart, ease-out, then they float up and fade out.",
   css: `.te-stagger-rise .l{display:inline-block;white-space:pre;animation:te-rise 3.8s cubic-bezier(.2,.8,.2,1) infinite both;animation-delay:calc(var(--i) * 40ms)}
 @keyframes te-rise{
@@ -51,8 +51,8 @@ const EFFECTS = [
 }` },
 
 { id: "spring-pop", name: "Spring pop", cat: "enter", aka: "Bounce in, pop in, elastic", split: "chars",
-  EN: { d: "Letters pop in small and bounce to full size.", text: "Nice one!" },
-  ID: { d: "Huruf muncul kecil lalu memantul ke ukuran aslinya.", text: "Mantap!" },
+  EN: { d: "Letters pop in small and bounce to full size.", u: "Fun reactions, wins and short exclamations that should feel playful.", text: "Nice one!" },
+  ID: { d: "Huruf muncul kecil lalu memantul ke ukuran aslinya.", u: "Reaksi seru, momen menang dan seruan pendek yang perlu terasa main-main.", text: "Mantap!" },
   prompt: "Spring pop-in: each letter scales up from 30% with a bouncy spring overshoot (about 15%) and settles, staggered 55 ms per letter.",
   css: `.te-spring-pop .l{display:inline-block;white-space:pre;animation:te-pop 3.6s infinite both;animation-delay:calc(var(--i) * 55ms)}
 @keyframes te-pop{
@@ -63,8 +63,8 @@ const EFFECTS = [
 }` },
 
 { id: "typewriter", name: "Typewriter", cat: "enter", aka: "Typing effect, type on", cycle: 4400, still: 2000,
-  EN: { d: "Letters appear one by one as if someone is typing.", text: "Typing something…" },
-  ID: { d: "Huruf muncul satu per satu seperti sedang diketik.", text: "Lagi ngetik…" },
+  EN: { d: "Letters appear one by one as if someone is typing.", u: "Chat messages, search bars, notes and anything that should look typed live.", text: "Typing something…" },
+  ID: { d: "Huruf muncul satu per satu seperti sedang diketik.", u: "Pesan chat, kolom pencarian, catatan dan apa pun yang harus terlihat sedang diketik.", text: "Lagi ngetik…" },
   prompt: "Typewriter effect: letters appear one at a time at about 70 ms each with a slightly uneven human rhythm and a blinking cursor, hold, then backspace quickly and loop.",
   css: `.te-typewriter{text-align:left}
 .te-typewriter .rest{visibility:hidden}
@@ -89,8 +89,8 @@ const EFFECTS = [
   } },
 
 { id: "tracking", name: "Tracking expand", cat: "enter", aka: "Letter spacing, tracking out, cinematic title", split: "chars",
-  EN: { d: "The space between letters slowly widens like a movie title.", text: "COMING SOON" },
-  ID: { d: "Jarak antarhuruf melebar pelan seperti judul film.", text: "SEGERA TAYANG" },
+  EN: { d: "The space between letters slowly widens like a movie title.", u: "Movie-style titles, teasers and coming-soon cards that build anticipation.", text: "COMING SOON" },
+  ID: { d: "Jarak antarhuruf melebar pelan seperti judul film.", u: "Judul ala film, teaser dan kartu segera tayang yang membangun rasa penasaran.", text: "SEGERA TAYANG" },
   prompt: "Tracking expand: an uppercase title fades in while its letter spacing slowly widens over 4 s at a steady pace, cinematic trailer style, then fades out.",
   css: `.te-tracking{white-space:nowrap;font-size:clamp(22px,2.8vw,34px)}
 .te-tracking .l{display:inline-block;white-space:pre;transform:translateX(calc(var(--o) * .12em));animation:te-track 5s linear infinite both}
@@ -102,8 +102,8 @@ const EFFECTS = [
 }` },
 
 { id: "word-pop", name: "Word by word", cat: "enter", aka: "Kinetic captions, one word at a time, word pop", split: "stack",
-  EN: { d: "One word at a time pops onto the screen in the same spot.", text: "Don't|skip|this|video" },
-  ID: { d: "Kata muncul satu per satu di titik yang sama.", text: "Jangan|skip|video|ini" },
+  EN: { d: "One word at a time pops onto the screen in the same spot.", u: "Voice-over captions on short videos so viewers follow each word as it is said.", text: "Don't|skip|this|video" },
+  ID: { d: "Kata muncul satu per satu di titik yang sama.", u: "Teks suara di video pendek supaya penonton mengikuti setiap kata yang diucapkan.", text: "Jangan|skip|video|ini" },
   prompt: "Word-by-word kinetic captions: one big word at a time in the center, each pops in with a quick spring scale (60% to 100%) and is replaced by the next after 450 ms.",
   css: `.te-word-pop{display:inline-grid}
 .te-word-pop .w:not(:last-child){opacity:0}
@@ -120,8 +120,8 @@ const EFFECTS = [
 }` },
 
 { id: "drop-bounce", name: "Drop bounce", cat: "enter", aka: "Gravity drop, bounce in from top, falling letters", split: "chars",
-  EN: { d: "Letters fall from above and bounce twice before they settle.", text: "Drop it" },
-  ID: { d: "Huruf jatuh dari atas lalu memantul dua kali sebelum diam.", text: "Jatuh!" },
+  EN: { d: "Letters fall from above and bounce twice before they settle.", u: "Playful titles for kids, games or casual content.", text: "Drop it" },
+  ID: { d: "Huruf jatuh dari atas lalu memantul dua kali sebelum diam.", u: "Judul jenaka untuk konten anak, game atau konten santai.", text: "Jatuh!" },
   prompt: "Drop bounce: each letter falls from above the frame with gravity, hits the baseline and bounces twice (smaller each time), staggered 60 ms per letter.",
   css: `.te-drop-bounce .l{display:inline-block;white-space:pre;animation:te-drop 4.2s infinite both;animation-delay:calc(var(--i) * 60ms)}
 /* letters are gone for the last 600 ms, so even the last one leaves before the first drops again */
@@ -137,8 +137,8 @@ const EFFECTS = [
 }` },
 
 { id: "zoom-punch", name: "Zoom punch", cat: "enter", aka: "Impact text, slam in, scale down in", split: null,
-  EN: { d: "Text slams in from huge to normal size with a small kick.", text: "50% OFF" },
-  ID: { d: "Teks muncul sangat besar lalu menghantam ke ukuran normal.", text: "DISKON 50%" },
+  EN: { d: "Text slams in from huge to normal size with a small kick.", u: "Big announcements like a discount, a price or a reveal that must hit hard.", text: "50% OFF" },
+  ID: { d: "Teks muncul sangat besar lalu menghantam ke ukuran normal.", u: "Pengumuman besar seperti diskon, harga atau kejutan yang harus terasa menghantam.", text: "DISKON 50%" },
   prompt: "Zoom punch: the title slams in from 260% scale and slightly blurred to 100% in 0.4 s with a small overshoot, then holds.",
   css: `.te-zoom-punch{animation:te-punch 3.4s infinite both}
 @keyframes te-punch{
@@ -149,8 +149,8 @@ const EFFECTS = [
 }` },
 
 { id: "flip-3d", name: "3D flip", cat: "enter", aka: "Flip in, rotate in, card flip letters", split: "chars",
-  EN: { d: "Letters swing up from flat like cards turning over.", text: "Flip it" },
-  ID: { d: "Huruf yang rebah berayun berdiri seperti kartu yang dibalik.", text: "Dibalik" },
+  EN: { d: "Letters swing up from flat like cards turning over.", u: "Reveals and transitions where one idea turns over into the next.", text: "Flip it" },
+  ID: { d: "Huruf yang rebah berayun berdiri seperti kartu yang dibalik.", u: "Momen membuka kejutan atau peralihan saat satu ide berbalik jadi ide berikutnya.", text: "Dibalik" },
   prompt: "3D flip-in: each letter rotates on the X axis from lying flat (-95°) to upright with perspective, staggered 50 ms, then flips away upward.",
   css: `.te-flip-3d{perspective:500px}
 .te-flip-3d .l{display:inline-block;white-space:pre;transform-origin:50% 70%;backface-visibility:hidden;animation:te-flip 4s cubic-bezier(.2,.8,.2,1) infinite both;animation-delay:calc(var(--i) * 50ms)}
@@ -161,8 +161,8 @@ const EFFECTS = [
 }` },
 
 { id: "clip-wipe", name: "Clip wipe", cat: "enter", aka: "Wipe reveal, linear wipe, clip path reveal", split: null,
-  EN: { d: "An invisible edge sweeps across and uncovers the text.", text: "Wipe it on" },
-  ID: { d: "Teks terbuka dari kiri ke kanan oleh tepi yang tidak kelihatan.", text: "Sapu ke kanan" },
+  EN: { d: "An invisible edge sweeps across and uncovers the text.", u: "Name tags at the bottom of the screen and labels that should appear neatly and fast.", text: "Wipe it on" },
+  ID: { d: "Teks terbuka dari kiri ke kanan oleh tepi yang tidak kelihatan.", u: "Keterangan nama di bawah layar dan label yang perlu muncul rapi dan cepat.", text: "Sapu ke kanan" },
   prompt: "Clip wipe: the text is revealed by a hard vertical edge moving left to right in 0.75 s (clip-path), holds, then is wiped away to the right.",
   css: `.te-clip-wipe{animation:te-wipe 3.8s cubic-bezier(.65,0,.35,1) infinite both}
 @keyframes te-wipe{
@@ -172,8 +172,8 @@ const EFFECTS = [
 }` },
 
 { id: "outline-draw", name: "Outline draw", cat: "enter", aka: "Stroke draw, line draw text, handwriting reveal", split: "svg",
-  EN: { d: "The outline of each letter draws itself and then fills in.", text: "sketch" },
-  ID: { d: "Garis tepi huruf tergambar sendiri lalu terisi warna.", text: "sketsa" },
+  EN: { d: "The outline of each letter draws itself and then fills in.", u: "Handmade or creative-process content such as a logo being drawn.", text: "sketch" },
+  ID: { d: "Garis tepi huruf tergambar sendiri lalu terisi warna.", u: "Konten bernuansa buatan tangan atau proses kreatif seperti logo yang sedang digambar.", text: "sketsa" },
   prompt: "Outline draw: the letter outlines are drawn as a stroke in 1.4 s (stroke-dashoffset), then the fill fades in, then everything fades out.",
   css: `.te-outline-draw{width:100%}
 .te-outline-draw svg{display:block;width:100%;height:auto;overflow:visible}
@@ -188,8 +188,8 @@ const EFFECTS = [
 
 /* ---------- Swap ---------- */
 { id: "scramble", name: "Scramble", cat: "swap", aka: "Decode, text shuffle, hacker text", cycle: 4400, still: 2000,
-  EN: { d: "Letters flicker through random characters and lock in from left to right.", text: "ACCESS GRANTED" },
-  ID: { d: "Huruf berganti acak lalu berhenti satu per satu dari kiri.", text: "AKSES DITERIMA" },
+  EN: { d: "Letters flicker through random characters and lock in from left to right.", u: "Tech, hacking, secret codes or revealing something that was hidden.", text: "ACCESS GRANTED" },
+  ID: { d: "Huruf berganti acak lalu berhenti satu per satu dari kiri.", u: "Konten teknologi, peretasan dan kode rahasia atau membuka sesuatu yang tadinya tersembunyi.", text: "AKSES DITERIMA" },
   prompt: "Scramble text reveal: each letter cycles through random characters, then locks into the final letter from left to right, about 50 ms apart. Use a monospace font so the width never jumps.",
   css: `.te-scramble{font-family:"Space Mono",ui-monospace,monospace;font-weight:700;letter-spacing:0}
 .te-scramble .r{color:var(--laut,#1d6f9e)}`,
@@ -210,8 +210,8 @@ const EFFECTS = [
   } },
 
 { id: "text-morph", name: "Text morph", cat: "swap", aka: "Morphing text, gooey text, liquid swap", cycle: 6900, still: 0,
-  EN: { d: "One word melts into the next.", text: "fast|clear|alive" },
-  ID: { d: "Kata meleleh pelan lalu berubah jadi kata berikutnya.", text: "cepat|jelas|hidup" },
+  EN: { d: "One word melts into the next.", u: "Showing change such as before and after or one idea turning into another.", text: "fast|clear|alive" },
+  ID: { d: "Kata meleleh pelan lalu berubah jadi kata berikutnya.", u: "Menunjukkan perubahan seperti sebelum dan sesudah atau satu ide yang berubah jadi ide lain.", text: "cepat|jelas|hidup" },
   prompt: "Morphing text: one word melts into the next with a gooey blur crossfade (alpha threshold filter), 0.8 s per change, holding each word for 1.5 s, looping through three words.",
   css: `.te-text-morph{position:relative;display:inline-grid;filter:url(#te-goo)}
 .te-text-morph span{grid-area:1/1;text-align:center}
@@ -232,8 +232,8 @@ const EFFECTS = [
   } },
 
 { id: "count-up", name: "Count up", cat: "swap", aka: "Counting number, number ticker, rolling counter", cycle: 4200, still: 2000,
-  EN: { d: "A number races up and slows down as it reaches the final value.", text: "2450000" },
-  ID: { d: "Angka naik cepat lalu melambat saat mendekati nilai akhir.", text: "2450000" },
+  EN: { d: "A number races up and slows down as it reaches the final value.", u: "Stats, prices, followers and results where the size of the number is the point.", text: "2450000" },
+  ID: { d: "Angka naik cepat lalu melambat saat mendekati nilai akhir.", u: "Statistik, harga, jumlah pengikut dan hasil yang intinya ada di besar angkanya.", text: "2450000" },
   prompt: "Count-up number animation from 0 to Rp 2,450,000 over 1.6 s with an ease-out curve, tabular figures so the digits don't jiggle, then hold.",
   css: `.te-count-up{font-variant-numeric:tabular-nums}`,
   setup(el) { el.textContent = ""; },
@@ -247,8 +247,8 @@ const EFFECTS = [
   } },
 
 { id: "slot-roll", name: "Slot roll", cat: "swap", aka: "Rotating words, word carousel, vertical text loop", split: "slot",
-  EN: { d: "The last word rolls up and swaps like a slot machine.", text: "Make |videos|posts|ads|slides" },
-  ID: { d: "Kata terakhir berputar ke atas lalu berganti seperti mesin slot.", text: "Bikin |video|konten|iklan|slide" },
+  EN: { d: "The last word rolls up and swaps like a slot machine.", u: "Listing what a product does or who it is for without changing the whole line.", text: "Make |videos|posts|ads|slides" },
+  ID: { d: "Kata terakhir berputar ke atas lalu berganti seperti mesin slot.", u: "Menyebut beberapa kegunaan atau sasaran produk tanpa mengganti seluruh kalimat.", text: "Bikin |video|konten|iklan|slide" },
   prompt: "Slot roll text: the first word stays fixed while the last word rolls up vertically to the next word with a springy ease, holding each word for 1 s, looping through four words.",
   css: `.te-slot-roll .win{display:inline-block;height:1.2em;overflow:hidden;vertical-align:bottom;text-align:left}
 .te-slot-roll .reel{display:flex;flex-direction:column;color:var(--laut,#1d6f9e);animation:te-slot 6s infinite}
@@ -262,8 +262,8 @@ const EFFECTS = [
 }` },
 
 { id: "odometer", name: "Odometer roll", cat: "swap", aka: "Rolling digits, number roller, slot digits", split: "odo",
-  EN: { d: "Each digit rolls up like a car's odometer.", text: "1284900" },
-  ID: { d: "Setiap digit berputar ke atas seperti odometer mobil.", text: "1284900" },
+  EN: { d: "Each digit rolls up like a car's odometer.", u: "Money, scores and counters that should feel like a real meter ticking over.", text: "1284900" },
+  ID: { d: "Setiap digit berputar ke atas seperti odometer mobil.", u: "Uang, skor dan penghitung yang harus terasa seperti meteran sungguhan yang berputar.", text: "1284900" },
   prompt: "Odometer roll: each digit is a vertical reel that spins up through 0-9 and stops on its value, digits staggered 70 ms, ease-out, tabular figures.",
   css: `.te-odometer{display:inline-flex;font-variant-numeric:tabular-nums;animation:te-odofade 4.2s infinite both}
 .te-odometer .dg{display:inline-block;height:1.15em;overflow:hidden}
@@ -276,8 +276,8 @@ const EFFECTS = [
 @keyframes te-odofade{0%,12%{opacity:0}15%,86%{opacity:1}97%,100%{opacity:0}}` },
 
 { id: "split-flap", name: "Split-flap", cat: "swap", aka: "Flip board, airport departure board, Solari board", cycle: 4400, still: 2400,
-  EN: { d: "Tiles flip through letters until each lands on the right one.", text: "JKT 19:45" },
-  ID: { d: "Keping huruf terus membalik sampai berhenti di huruf yang benar.", text: "JKT 19:45" },
+  EN: { d: "Tiles flip through letters until each lands on the right one.", u: "Travel, schedules, arrivals and anything with an old train station feel.", text: "JKT 19:45" },
+  ID: { d: "Keping huruf terus membalik sampai berhenti di huruf yang benar.", u: "Konten perjalanan, jadwal, kedatangan dan apa pun yang bernuansa stasiun zaman dulu.", text: "JKT 19:45" },
   prompt: "Split-flap board: each character sits on a dark tile that flips through the alphabet every 70 ms until it lands on its letter, tiles staggered 40 ms, like an airport departure board.",
   css: `.te-split-flap{display:inline-flex;gap:.08em;font:700 clamp(20px,2.4vw,30px)/1 "Space Mono",ui-monospace,monospace}
 .te-split-flap b{display:inline-grid;place-items:center;width:1.05em;height:1.45em;border-radius:.14em;background:#1c1b19;color:#fff;font-weight:700;box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)}
@@ -310,8 +310,8 @@ const EFFECTS = [
   } },
 
 { id: "strike-swap", name: "Strikethrough swap", cat: "swap", aka: "Price drop, crossed out text, correction", split: "strike",
-  EN: { d: "A line crosses out the old word and the new one pops in next to it.", text: "Only |$99|$49" },
-  ID: { d: "Garis mencoret kata lama lalu kata baru muncul di sebelahnya.", text: "Cuma |Rp 99 rb|Rp 49 rb" },
+  EN: { d: "A line crosses out the old word and the new one pops in next to it.", u: "Price drops, corrections and myth versus fact.", text: "Only |$99|$49" },
+  ID: { d: "Garis mencoret kata lama lalu kata baru muncul di sebelahnya.", u: "Harga turun, ralat dan mitos lawan fakta.", text: "Cuma |Rp 99 rb|Rp 49 rb" },
   prompt: "Strikethrough swap: a line draws across the old price from left to right in 0.4 s, the old price fades to gray, then the new price pops in next to it with a small spring.",
   css: `.te-strike-swap s{position:relative;text-decoration:none;color:#a8a29e;white-space:nowrap;animation:te-old 4.4s infinite both}
 .te-strike-swap s::after{content:"";position:absolute;left:-.06em;right:-.06em;top:52%;height:.09em;border-radius:.05em;background:var(--err,#c4281c);transform-origin:0 50%;animation:te-line 4.4s cubic-bezier(.65,0,.35,1) infinite both}
@@ -329,8 +329,8 @@ const EFFECTS = [
 
 /* ---------- Emphasis ---------- */
 { id: "highlighter", name: "Highlighter wipe", cat: "stress", aka: "Marker highlight, text highlight sweep", split: "mark",
-  EN: { d: "A marker stroke sweeps behind the words you want to stress.", text: "This part [matters most]" },
-  ID: { d: "Stabilo menyapu di belakang kata yang mau kamu tekankan.", text: "Bagian ini [paling penting]" },
+  EN: { d: "A marker stroke sweeps behind the words you want to stress.", u: "Pulling the viewer's eye to the one phrase they must remember.", text: "This part [matters most]" },
+  ID: { d: "Stabilo menyapu di belakang kata yang mau kamu tekankan.", u: "Menggeser perhatian penonton ke satu frasa yang harus mereka ingat.", text: "Bagian ini [paling penting]" },
   prompt: "Highlighter wipe: a yellow marker bar sweeps left to right behind the key phrase in 0.9 s, covering the lower 60% of the letters, then wipes away to the right.",
   css: `.te-highlighter mark{position:relative;z-index:0;background:none;color:inherit;white-space:nowrap}
 .te-highlighter mark::before{content:"";position:absolute;z-index:-1;inset:.42em -.1em .02em;border-radius:.12em;background:#ffd84d;transform-origin:0 50%;animation:te-hl 4.4s cubic-bezier(.65,0,.35,1) infinite both}
@@ -342,8 +342,8 @@ const EFFECTS = [
 }` },
 
 { id: "karaoke", name: "Karaoke captions", cat: "stress", aka: "Word-by-word captions, active word highlight, TikTok captions", split: "words",
-  EN: { d: "Each word lights up as it's spoken, like captions on short videos.", text: "Guess how much this costs" },
-  ID: { d: "Kata menyala satu per satu mengikuti suara seperti teks di video pendek.", text: "Coba tebak berapa harganya" },
+  EN: { d: "Each word lights up as it's spoken, like captions on short videos.", u: "Talking-head and podcast clips so viewers can read along with the voice.", text: "Guess how much this costs" },
+  ID: { d: "Kata menyala satu per satu mengikuti suara seperti teks di video pendek.", u: "Klip orang bicara atau podcast supaya penonton bisa membaca sambil mendengar.", text: "Coba tebak berapa harganya" },
   prompt: "Karaoke-style captions: the full sentence stays on screen in gray, and each word lights up with a colored pill and a slight scale-up in time with the voice (about 400 ms per word) and stays dark once spoken. At the end the whole sentence fades back to gray together.",
   css: `.te-karaoke{animation:te-karback 4.8s infinite}
 .te-karaoke .w{display:inline-block;padding:0 .12em;margin:0 -.09em;border-radius:.2em;color:var(--ink);animation:te-kar 4.8s cubic-bezier(.2,.8,.2,1) infinite both;animation-delay:calc(var(--i) * 400ms)}
@@ -357,15 +357,15 @@ const EFFECTS = [
 @keyframes te-karback{0%,58%{color:var(--ink)}64%,100%{color:#a8a29e}}` },
 
 { id: "gradient-sweep", name: "Gradient sweep", cat: "stress", aka: "Animated gradient text, color flow, shine", split: null,
-  EN: { d: "A color gradient flows across the letters.", text: "Limited edition" },
-  ID: { d: "Gradasi warna mengalir melintasi huruf.", text: "Edisi terbatas" },
+  EN: { d: "A color gradient flows across the letters.", u: "Premium, launch or celebration moments where the text itself should look special.", text: "Limited edition" },
+  ID: { d: "Gradasi warna mengalir melintasi huruf.", u: "Momen premium, peluncuran atau perayaan saat teksnya sendiri perlu terlihat istimewa.", text: "Edisi terbatas" },
   prompt: "Gradient sweep: the text fill is a blue to magenta to amber gradient that slides slowly from left to right, looping every 3 s with no visible seam.",
   css: `.te-gradient-sweep{background:linear-gradient(90deg,#1d6f9e,#c2185b,#e8a33d,#1d6f9e) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:te-sweep 3s linear infinite}
 @keyframes te-sweep{to{background-position:-150% 0}}` },
 
 { id: "underline-draw", name: "Underline draw", cat: "stress", aka: "Hand-drawn underline, swoosh underline, scribble", split: "under",
-  EN: { d: "A hand-drawn line swooshes under the words that matter.", text: "It's [actually free]" },
-  ID: { d: "Garis seperti coretan tangan melintas di bawah kata yang penting.", text: "Ini [beneran gratis]" },
+  EN: { d: "A hand-drawn line swooshes under the words that matter.", u: "Stressing one claim in a casual way, like a note on a whiteboard.", text: "It's [actually free]" },
+  ID: { d: "Garis seperti coretan tangan melintas di bawah kata yang penting.", u: "Menekankan satu pernyataan dengan gaya santai seperti coretan di papan tulis.", text: "Ini [beneran gratis]" },
   prompt: "Underline draw: a hand-drawn curved underline in the accent color draws itself under the key phrase from left to right in 0.6 s, holds, then fades.",
   css: `.te-underline-draw u{position:relative;text-decoration:none;white-space:nowrap}
 .te-underline-draw u svg{position:absolute;left:-.05em;width:calc(100% + .1em);height:.32em;bottom:-.18em;overflow:visible;animation:te-under 4s infinite both}
@@ -378,8 +378,8 @@ const EFFECTS = [
 }` },
 
 { id: "shimmer", name: "Shimmer", cat: "stress", aka: "Glint, shine sweep, light sweep", split: null,
-  EN: { d: "A band of light glides across the text now and then.", text: "Premium account" },
-  ID: { d: "Sesekali seberkas cahaya lewat di atas teks.", text: "Akun Premium" },
+  EN: { d: "A band of light glides across the text now and then.", u: "Badges, premium plans and rewards that should feel valuable.", text: "Premium account" },
+  ID: { d: "Sesekali seberkas cahaya lewat di atas teks.", u: "Lencana, paket premium dan hadiah yang perlu terasa berharga.", text: "Akun Premium" },
   prompt: "Shimmer: a soft band of light glides across the text from left to right in 1.2 s, then rests for 1.3 s before the next pass, looping.",
   css: `.te-shimmer{background:linear-gradient(110deg,var(--ink) 42%,#7cc0e8 50%,var(--ink) 58%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:te-shim 2.5s infinite}
 @keyframes te-shim{
@@ -388,8 +388,8 @@ const EFFECTS = [
 }` },
 
 { id: "shake", name: "Shake", cat: "stress", aka: "Error shake, wiggle, jitter", split: null,
-  EN: { d: "Text shakes side to side briefly to say something went wrong.", text: "Wrong PIN" },
-  ID: { d: "Teks bergetar ke kiri dan kanan sebentar sebagai tanda ada yang salah.", text: "PIN salah" },
+  EN: { d: "Text shakes side to side briefly to say something went wrong.", u: "Errors, warnings, wrong answers and moments of shock or anger.", text: "Wrong PIN" },
+  ID: { d: "Teks bergetar ke kiri dan kanan sebentar sebagai tanda ada yang salah.", u: "Error, peringatan, jawaban salah dan momen kaget atau marah.", text: "PIN salah" },
   prompt: "Shake: the text shakes horizontally for 0.4 s with decreasing strength (about 10 px, then smaller), in red, then rests for 2 s before shaking again.",
   css: `.te-shake{color:var(--err,#c4281c);animation:te-shake 2.4s ease-in-out infinite}
 @keyframes te-shake{
@@ -404,15 +404,15 @@ const EFFECTS = [
 
 /* ---------- Loop ---------- */
 { id: "letter-wave", name: "Letter wave", cat: "loop", aka: "Wavy text, sine wave text, bouncing letters", split: "chars",
-  EN: { d: "Letters rise and fall in turn like a wave.", text: "making waves" },
-  ID: { d: "Huruf naik turun bergantian seperti ombak.", text: "gelombang" },
+  EN: { d: "Letters rise and fall in turn like a wave.", u: "Relaxed, cheerful or musical moods like a song title or a beach clip.", text: "making waves" },
+  ID: { d: "Huruf naik turun bergantian seperti ombak.", u: "Suasana santai, ceria atau musikal seperti judul lagu atau video di pantai.", text: "gelombang" },
   prompt: "Letter wave: letters bob up and down on a smooth sine wave, each letter offset by 90 ms so the wave travels left to right, looping forever.",
   css: `.te-letter-wave .l{display:inline-block;white-space:pre;animation:te-wave 1.6s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -90ms - 1.6s)}
 @keyframes te-wave{from{transform:translateY(.12em)}to{transform:translateY(-.12em)}}` },
 
 { id: "glitch", name: "Glitch", cat: "loop", aka: "RGB split, chromatic aberration, signal glitch", split: "glitch",
-  EN: { d: "Text jolts and splits into colored copies like a bad signal.", text: "SIGNAL LOST" },
-  ID: { d: "Teks tersentak dan warnanya pecah sesaat seperti sinyal rusak.", text: "SINYAL HILANG" },
+  EN: { d: "Text jolts and splits into colored copies like a bad signal.", u: "Tech, hacking, horror and system-failure moments that show something breaking.", text: "SIGNAL LOST" },
+  ID: { d: "Teks tersentak dan warnanya pecah sesaat seperti sinyal rusak.", u: "Konten teknologi, peretasan, horor dan momen sistem rusak yang menunjukkan sesuatu sedang error.", text: "SINYAL HILANG" },
   prompt: "Glitch text: calm for about 2.3 s, then a 0.3 s burst of RGB split (cyan and magenta copies offset a few pixels) with horizontal slices jumping sideways, looping.",
   css: `.te-glitch{position:relative;display:inline-block}
 .te-glitch::before,.te-glitch::after{content:attr(data-text);position:absolute;inset:0;opacity:0;mix-blend-mode:multiply}
@@ -438,8 +438,8 @@ const EFFECTS = [
 @keyframes te-jolt{0%,81%{transform:none}83%{transform:translateX(3px) skewX(-6deg)}87%{transform:translateX(-2px)}90%{transform:skewX(4deg)}93%,100%{transform:none}}` },
 
 { id: "marquee", name: "Marquee", cat: "loop", aka: "News ticker, scrolling text, crawl", split: "marquee",
-  EN: { d: "A line of text keeps scrolling sideways like a news ticker.", text: "PAYDAY SALE • FREE SHIPPING • " },
-  ID: { d: "Sebaris teks terus bergeser ke samping seperti running text berita.", text: "PROMO GAJIAN • GRATIS ONGKIR • " },
+  EN: { d: "A line of text keeps scrolling sideways like a news ticker.", u: "Breaking news, promos and running announcements that loop in the background.", text: "PAYDAY SALE • FREE SHIPPING • " },
+  ID: { d: "Sebaris teks terus bergeser ke samping seperti running text berita.", u: "Berita terkini, promo dan pengumuman berjalan yang terus berputar di latar.", text: "PROMO GAJIAN • GRATIS ONGKIR • " },
   prompt: "Marquee ticker: one line of uppercase text scrolls from right to left at a steady speed with no gap or jump, edges fading out, looping forever.",
   css: `.te-marquee{width:100%;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .te-marquee .tape{display:inline-flex;animation:te-marq 12s linear infinite}

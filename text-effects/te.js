@@ -6,8 +6,8 @@ const root = document.documentElement;
 const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "id";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const UI = {
-  id: { all: "Semua", aka: "Nama lain", copy: "Salin prompt", copied: "Tersalin", blocked: "Tidak bisa menyalin. Pilih teksnya lalu salin.", code: "Lihat kode", count: "{n} efek", motion: "Gerak" },
-  en: { all: "All", aka: "Also called", copy: "Copy prompt", copied: "Copied", blocked: "Couldn't copy. Select the text and copy it yourself.", code: "Show code", count: "{n} effects", motion: "Motion" }
+  id: { all: "Semua", aka: "Nama lain", why: "Dipakai untuk", copy: "Salin prompt", copied: "Tersalin", blocked: "Tidak bisa menyalin. Pilih teksnya lalu salin.", code: "Lihat kode", count: "{n} efek", motion: "Gerak" },
+  en: { all: "All", aka: "Also called", why: "Use it for", copy: "Copy prompt", copied: "Copied", blocked: "Couldn't copy. Select the text and copy it yourself.", code: "Show code", count: "{n} effects", motion: "Motion" }
 }[lang];
 
 /* static text: English in the HTML, Bahasa in data-id */
@@ -69,6 +69,7 @@ $("#grid").innerHTML = EFFECTS.map((e, i) => {
 <div class="stage"><div class="fx te-${e.id}" role="img" aria-label="${esc(label(e, L.text))}"${e.split === "glitch" ? ` data-text="${esc(L.text)}"` : ""}>${e.draw ? "" : build(e, L.text)}</div></div>
 <div class="cb">
 <p class="use">${esc(L.d)}</p>
+<p class="why"><b>${UI.why}</b> ${esc(L.u)}</p>
 <p class="aka">${UI.aka}: ${esc(e.aka)}</p>
 <div class="pr"><span class="k">Prompt</span><p>${esc(e.prompt)}</p></div>
 <div class="acts"><button class="cp pri" type="button" data-copy="${e.id}">${UI.copy}</button></div>
