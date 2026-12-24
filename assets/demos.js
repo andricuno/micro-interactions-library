@@ -275,6 +275,73 @@ toast() {
   document.addEventListener("pointerdown", e => tips.forEach(t => { if (!t.w.contains(e.target)) off(t); }));
 },
 
+"tooltip-group"() {
+  const g = document.querySelector("#d-tg"), tip = g.querySelector(".mi-tg-tip"), txt = tip.firstElementChild;
+  let cur = null, st = 0, ht = 0;
+  const hide = () => { clearTimeout(st); clearTimeout(ht); cur = null; tip.classList.remove("is-on", "is-moving"); };
+  const show = b => {
+    clearTimeout(st); clearTimeout(ht); if (b === cur) return;
+    const moving = cur !== null; cur = b;
+    tip.classList.remove("is-moving"); void tip.offsetWidth;
+    txt.textContent = b.getAttribute("aria-label");
+    const w = Math.ceil(txt.getBoundingClientRect().width), gx = g.getBoundingClientRect().left + g.clientLeft;
+    const x = Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, gx + b.offsetLeft + b.offsetWidth / 2 - w / 2)) - gx;
+    if (moving) tip.classList.add("is-moving");
+    tip.classList.add("is-on");
+    tip.style.width = w + "px"; tip.style.transform = `translateX(${x}px)`;
+  };
+  g.addEventListener("pointerover", e => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(ht);
+    const b = e.target.closest("button"); if (!b) return;
+    clearTimeout(st);
+    if (cur) show(b); else st = setTimeout(() => show(b), MI.T(300));
+  });
+  g.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { clearTimeout(st); ht = setTimeout(hide, MI.T(100)); } });
+  g.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) show(e.target); });
+  g.addEventListener("focusout", e => { if (!g.contains(e.relatedTarget)) hide(); });
+  g.addEventListener("click", e => { const b = e.target.closest("button"); if (b && e.pointerType === "touch") { show(b); ht = setTimeout(hide, MI.T(1500)); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+},
+
+"photo-zoom"() {
+  const t = document.querySelector("#d-zmb"), z = document.querySelector("#d-zm"), x = document.querySelector("#d-zmx"), f = z.querySelector(".mi-zm-f");
+  /* line the full photo up with the thumbnail, so it grows from there and returns there */
+  const measure = () => {
+    const a = t.getBoundingClientRect(), o = z.getBoundingClientRect();
+    f.style.setProperty("--s", a.width / f.offsetWidth);
+    f.style.setProperty("--x", a.left - o.left - f.offsetLeft + "px");
+    f.style.setProperty("--y", a.top - o.top - f.offsetTop + "px");
+  };
+  const open = () => {
+    if (getComputedStyle(z).visibility === "hidden") { f.style.transition = "none"; measure(); void f.offsetWidth; f.style.transition = ""; }
+    z.classList.add("is-open"); t.classList.add("is-out"); x.focus({ preventScroll: true });
+  };
+  const close = () => {
+    if (!z.classList.contains("is-open")) return;
+    measure(); z.classList.remove("is-open"); t.classList.remove("is-out"); t.focus({ preventScroll: true });
+  };
+  t.addEventListener("click", open); x.addEventListener("click", close);
+  z.addEventListener("click", e => { if (e.target === z) close(); });
+  z.addEventListener("keydown", e => { if (e.key === "Tab") e.preventDefault(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+},
+
+"page-slide"() {
+  const $ = s => document.querySelector(s);
+  const w = $("#d-pg"), list = w.querySelector(".mi-pg-l"), detail = w.querySelector(".mi-pg-d"), title = $("#d-pgn");
+  let from = null;
+  const set = on => { w.classList.toggle("is-detail", on); list.inert = on; detail.inert = !on; (on ? title : from).focus({ preventScroll: true }); };
+  list.addEventListener("click", e => {
+    const r = e.target.closest(".mi-pg-row"); if (!r) return;
+    from = r;
+    title.textContent = r.dataset.name; $("#d-pga").textContent = r.dataset.amt;
+    $("#d-pgr").textContent = r.dataset.rate; $("#d-pgt").textContent = r.dataset.tenor; $("#d-pgg").textContent = r.dataset.grade;
+    set(true);
+  });
+  $("#d-pgb").addEventListener("click", () => set(false));
+},
+
 "inline-validation"() {
   const nik = document.querySelector("#d-nik"), m = document.querySelector("#d-nikmsg");
   const bad = text => { nik.setAttribute("aria-invalid", "true"); m.style.color = "var(--err)"; m.textContent = text; };

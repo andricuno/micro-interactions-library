@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traveling tooltip · Micro-interaction library</title>
+<meta name="description" content="Traveling tooltip micro-interaction. A small dark label names the button, then follows the pointer along the row. Live demo, spec and copy-paste CSS.">
+<link rel="canonical" href="https://andricuno.github.io/micro-interactions-library/interactions/tooltip-group/">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Micro-interaction library">
+<meta property="og:url" content="https://andricuno.github.io/micro-interactions-library/interactions/tooltip-group/">
+<meta property="og:title" content="Traveling tooltip · Micro-interaction library">
+<meta property="og:description" content="A small dark label names the button, then follows the pointer along the row.">
+<meta property="og:image" content="https://andricuno.github.io/micro-interactions-library/assets/og/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/brand.css">
+<link rel="stylesheet" href="style.css">
+<style>
+main{max-width:760px;margin:0 auto;padding:0 16px clamp(40px,6vw,72px)}
+.site-top{max-width:760px;margin:0 auto;padding:20px 16px}
+.back{font-size:15px;color:var(--muted)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:24px 0 6px}
+.cat{color:var(--c);font-weight:500;margin:0 0 20px}
+.stage{border-radius:20px;min-height:280px;background:var(--t)}
+h2{font-size:24px;margin:36px 0 12px}
+dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 14px;margin:0}
+dt{color:var(--muted)}dd{margin:0}dd ul{margin:0;padding-left:1.1em}
+pre{overflow-x:auto;padding:16px;border-radius:14px;background:var(--stage);font-size:13px;line-height:1.5}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+</style>
+</head>
+<body>
+<header class="site-top"><a class="home" href="../../">micro ux<i>.</i></a><a class="back" href="../../#tooltip-group">← All interactions</a></header>
+<main data-c="Enter and exit">
+<h1>Traveling tooltip</h1>
+<p class="cat">Enter and exit</p>
+<div class="stage"><div class="mi-tg" id="d-tg" role="group" aria-label="Loan actions"><button type="button" aria-label="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V6a2 2 0 0 1 2-2h9v1"/></svg></button><button type="button" aria-label="Share with your team"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v7h14v-7"/></svg></button><button type="button" aria-label="Download agreement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg></button><button type="button" aria-label="More options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/></svg></button><span class="mi-tg-tip" aria-hidden="true"><span></span></span></div></div>
+<h2>Spec</h2>
+<dl>
+<dt>Use for</dt><dd>A row of icon buttons on desktop where people compare several names in a row: a toolbar, table actions, a text editor.</dd>
+<dt>Avoid</dt><dd>Buttons that already show a text label, because the tip only repeats it. For explaining a single term, use the Info tooltip.</dd>
+<dt>Trigger</dt><dd>Hovering an icon button for 300ms, or reaching it with Tab.</dd>
+<dt>Rules</dt><dd><ul><li>The first tip waits 300ms. While it is showing, moving to the next button slides it there with no new wait.</li><li>One tip serves the whole group. It slides sideways, and its width changes to fit the new name.</li><li>The new name fades in during the slide.</li><li>The tip hides 100ms after the pointer leaves the group, and Esc hides it at once. The next visit starts fresh above the button, with no slide from the old spot.</li><li>On touch, a tap runs the action and shows the button's name for 1.5 seconds.</li></ul></dd>
+<dt>Feedback</dt><dd>A small dark label names the button, then follows the pointer along the row.</dd>
+<dt>Edge cases</dt><dd><ul><li>Near the side of the screen the tip shifts inward, so the full name stays visible.</li><li>Touch screens have no hover. Icons people cannot guess need a visible label there.</li><li>A disabled button still shows its name, so use aria-disabled and keep it focusable.</li></ul></dd>
+<dt>Timing</dt><dd><code>Slide --dur-base --ease-move, enter --dur-fast --ease-out after a 300ms hover delay, exit --dur-instant --ease-in</code></dd>
+<dt>Accessibility</dt><dd>Essential. Each button has its own aria-label with the same words, and the tip is aria-hidden so screen readers do not read the name twice. Under reduced motion the tip appears above the next button without sliding.</dd>
+</dl>
+<h2>CSS</h2>
+<pre>.mi-tg {
+  position: relative;
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.mi-tg button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.mi-tg button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (hover:hover) {
+  .mi-tg button:hover {
+    background: var(--well);
+  }
+}
+.mi-tg button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.mi-tg-tip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--panel);
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 4px;
+  transition: opacity var(--dur-instant) var(--ease-in),translate var(--dur-instant) var(--ease-in),visibility 0s linear var(--dur-instant);
+}
+.mi-tg-tip span {
+  display: inline-block;
+  padding: 6px 10px;
+  vertical-align: top;
+}
+.mi-tg-tip.is-on {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition: opacity var(--dur-fast) var(--ease-out),translate var(--dur-fast) var(--ease-out),visibility 0s;
+}
+.mi-tg-tip.is-on.is-moving {
+  transition: transform var(--dur-base) var(--ease-move),width var(--dur-base) var(--ease-move),opacity var(--dur-fast) var(--ease-out),translate var(--dur-fast) var(--ease-out);
+}
+.mi-tg-tip.is-moving span {
+  animation: mi-tg-in var(--dur-base) var(--ease-out);
+}
+@keyframes mi-tg-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mi-tg-tip {
+    translate: 0 0;
+  }
+  .mi-tg-tip.is-on.is-moving {
+    transition: none;
+  }
+  .mi-tg-tip.is-moving span {
+    animation: none;
+  }
+}</pre>
+<p class="back">Files for this pattern: <code>style.css</code>, <code>script.js</code> and the markup above. Timing comes from <a href="../../tokens.css">tokens.css</a>.</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
