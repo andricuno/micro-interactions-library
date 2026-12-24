@@ -452,6 +452,90 @@ const PATTERNS = [
 @media (prefers-reduced-motion:reduce){.mi-tipb,.mi-tipb[data-side=bottom]{transform:none}}`
 },
 {
+  id:"tooltip-group", cat:"Enter and exit", name:"Traveling tooltip",
+  use:"A row of icon buttons on desktop where people compare several names in a row: a toolbar, table actions, a text editor.",
+  avoid:"Buttons that already show a text label, because the tip only repeats it. For explaining a single term, use the Info tooltip.",
+  trigger:"Hovering an icon button for 300ms, or reaching it with Tab.",
+  rules:["The first tip waits 300ms. While it is showing, moving to the next button slides it there with no new wait.","One tip serves the whole group. It slides sideways, and its width changes to fit the new name.","The new name fades in during the slide.","The tip hides 100ms after the pointer leaves the group, and Esc hides it at once. The next visit starts fresh above the button, with no slide from the old spot.","On touch, a tap runs the action and shows the button's name for 1.5 seconds."],
+  feedback:"A small dark label names the button, then follows the pointer along the row.",
+  edge:["Near the side of the screen the tip shifts inward, so the full name stays visible.","Touch screens have no hover. Icons people cannot guess need a visible label there.","A disabled button still shows its name, so use aria-disabled and keep it focusable."],
+  timing:"Slide --dur-base --ease-move, enter --dur-fast --ease-out after a 300ms hover delay, exit --dur-instant --ease-in",
+  a11y:"Essential. Each button has its own aria-label with the same words, and the tip is aria-hidden so screen readers do not read the name twice. Under reduced motion the tip appears above the next button without sliding.",
+  demo:`<div class="mi-tg" id="d-tg" role="group" aria-label="Loan actions"><button type="button" aria-label="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V6a2 2 0 0 1 2-2h9v1"/></svg></button><button type="button" aria-label="Share with your team"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v7h14v-7"/></svg></button><button type="button" aria-label="Download agreement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg></button><button type="button" aria-label="More options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/></svg></button><span class="mi-tg-tip" aria-hidden="true"><span></span></span></div>`,
+  css:`.mi-tg{position:relative;display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.mi-tg button{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+.mi-tg button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.mi-tg button:hover{background:var(--well)}}
+.mi-tg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mi-tg-tip{position:absolute;left:0;bottom:calc(100% + 8px);z-index:2;overflow:hidden;border-radius:8px;background:var(--ink);color:var(--panel);font-size:13px;line-height:1.45;white-space:nowrap;opacity:0;visibility:hidden;translate:0 4px;transition:opacity var(--dur-instant) var(--ease-in),translate var(--dur-instant) var(--ease-in),visibility 0s linear var(--dur-instant)}
+.mi-tg-tip span{display:inline-block;padding:6px 10px;vertical-align:top}
+.mi-tg-tip.is-on{opacity:1;visibility:visible;translate:0 0;transition:opacity var(--dur-fast) var(--ease-out),translate var(--dur-fast) var(--ease-out),visibility 0s}
+.mi-tg-tip.is-on.is-moving{transition:transform var(--dur-base) var(--ease-move),width var(--dur-base) var(--ease-move),opacity var(--dur-fast) var(--ease-out),translate var(--dur-fast) var(--ease-out)}
+.mi-tg-tip.is-moving span{animation:mi-tg-in var(--dur-base) var(--ease-out)}
+@keyframes mi-tg-in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mi-tg-tip{translate:0 0}.mi-tg-tip.is-on.is-moving{transition:none}.mi-tg-tip.is-moving span{animation:none}}`
+},
+{
+  id:"photo-zoom", cat:"Enter and exit", name:"Photo zoom",
+  use:"Small photos people need to check up close: a transfer proof, a KTP photo, a picture of the goods.",
+  avoid:"Decorative images, and galleries where people browse many photos. Those need a viewer with next and previous.",
+  trigger:"Tapping the thumbnail.",
+  rules:["The thumbnail itself grows from its place to the full view while the page behind dims.","The photo keeps its proportions and stays flat the whole way, so text on a document is never bent or stretched.","The spot it came from stays empty while the photo is open.","The × button, a tap on the dimmed area or Esc shrinks it back to the same spot, faster than it opened."],
+  feedback:"The photo grows out of the thumbnail people tapped and returns there when they close it.",
+  edge:["The full-size file is still loading: enlarge the thumbnail first, then swap in the sharp version when it arrives.","The thumbnail is cropped: open the crop to the full photo as it grows, and never squeeze the photo to fit.","The page scrolled or the phone rotated while the photo was open: measure the thumbnail again before closing. If it is off screen, fade out instead.","Small print needs more zoom: allow pinch, with + and − buttons that do the same."],
+  timing:"Open --dur-slow --ease-out, close --dur-base --ease-move",
+  a11y:"Essential. The thumbnail is a button that names the photo, and the full view is a dialog with a visible close button. Focus moves to × and returns to the thumbnail. Under reduced motion the full photo appears without growing.",
+  demo:`<div class="mi-zm-row"><button type="button" class="mi-zm-t" id="d-zmb" aria-label="View transfer proof" aria-haspopup="dialog"><svg viewBox="0 0 320 200" aria-hidden="true"><use href="#d-zmart"/></svg></button><div><b>Transfer proof</b><span class="k">Tap the photo to check it</span></div></div><div class="mi-zm" id="d-zm" role="dialog" aria-modal="true" aria-label="Transfer proof"><div class="mi-zm-f"><svg viewBox="0 0 320 200" role="img" aria-label="Transfer of Rp 5.000.000 to CV Maju Jaya, successful"><g id="d-zmart"><path d="M0 0h320v200H0z" fill="#fff"/><path d="M0 0h320v52H0z" fill="#1d6f9e"/><circle cx="30" cy="26" r="11" fill="#fff"/><path d="M25 26l4 4 7-8" fill="none" stroke="#1d6f9e" stroke-width="2.4"/><g font-size="14" fill="#5c6168"><text x="50" y="31" fill="#fff" font-size="15" font-weight="600">Transfer successful</text><text x="20" y="80">Amount</text><text x="20" y="106" fill="#141517" font-size="23" font-weight="600">Rp 5.000.000</text><path d="M20 122h280" stroke="#d5d8dc"/><text x="20" y="147">Recipient</text><text x="300" y="147" text-anchor="end" fill="#141517">CV Maju Jaya</text><text x="20" y="175">Reference</text><text x="300" y="175" text-anchor="end" fill="#141517">TRF-88421907</text></g></g></svg></div><button type="button" class="mi-zm-x" id="d-zmx" aria-label="Close photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`,
+  css:`.mi-zm-row{display:flex;align-items:center;gap:14px}
+.mi-zm-row b,.mi-zm-row .k{display:block}
+.mi-zm-row b{font-weight:500}
+.mi-zm-t{flex:none;width:96px;height:60px;padding:0;overflow:hidden;border:0;border-radius:8px;background:var(--well);box-shadow:0 0 0 1px var(--line);cursor:zoom-in}
+.mi-zm-t:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mi-zm-t svg,.mi-zm-f svg{display:block;width:100%;height:100%}
+.mi-zm{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:48px 16px 12px;background:rgba(10,12,14,0);visibility:hidden;cursor:zoom-out;transition:background-color var(--dur-base) var(--ease-in),visibility 0s linear var(--dur-base)}
+.mi-zm-f{width:min(320px,100%);aspect-ratio:8/5;overflow:hidden;border-radius:calc(8px / var(--s,1));transform:translate(var(--x,0),var(--y,0)) scale(var(--s,1));transform-origin:0 0;cursor:default;transition:transform var(--dur-base) var(--ease-move),border-radius var(--dur-base) var(--ease-move)}
+.mi-zm-x{position:absolute;top:2px;right:2px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#fff;opacity:0;cursor:pointer;transition:opacity var(--dur-instant) var(--ease-in)}
+.mi-zm-x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mi-zm-x:focus-visible{outline:2px solid #fff;outline-offset:-6px}
+.mi-zm.is-open{background:rgba(10,12,14,.72);visibility:visible;transition:background-color var(--dur-slow) var(--ease-out),visibility 0s}
+.mi-zm.is-open .mi-zm-f{transform:none;border-radius:10px;transition-duration:var(--dur-slow);transition-timing-function:var(--ease-out)}
+.mi-zm.is-open .mi-zm-x{opacity:1;transition:opacity var(--dur-fast) var(--ease-out) var(--dur-fast)}
+.mi-zm-t{transition:opacity 0s linear var(--dur-base)}
+.mi-zm-t.is-out{opacity:0;transition:none}
+@media (prefers-reduced-motion:reduce){.mi-zm,.mi-zm-f,.mi-zm-t{transition:none}}`
+},
+{
+  id:"page-slide", cat:"Enter and exit", name:"Blurred page slide",
+  use:"Going one level deeper and back: a loan list to a loan, a transaction to its receipt, settings to one setting.",
+  avoid:"Switching between tabs or filters, where no page is deeper than another. Use a segmented control there.",
+  trigger:"Tapping a row in the list, and Back on the detail page.",
+  rules:["The list moves 24px left, blurs and fades while the detail page comes in from the right and sharpens.","Back plays the same movement in reverse, and faster.","The blur covers the moment when both pages overlap, so people never see two layers of readable text.","The list keeps its scroll position, so people return to the row they tapped.","Tapping Back halfway through turns the movement around from where it is."],
+  feedback:"The direction tells people where they are: right goes deeper, left goes back.",
+  edge:["The detail is still loading: slide in at once with the name and amount the list already has, and show a skeleton for the rest.","The browser's Back button and the phone's back gesture do the same as Back on the page. If the phone already animates its own gesture, skip this one.","Blur is heavy on older phones. Keep it at 8px or less, and if the movement stutters, drop the blur first."],
+  timing:"Forward --dur-slow --ease-out, leaving page --dur-base --ease-in, back --dur-base --ease-out",
+  a11y:"Essential. Focus moves to the detail title and returns to the tapped row on Back. The hidden page is inert, so Tab and screen readers skip it. Under reduced motion the pages swap without sliding or blurring.",
+  demo:`<div class="mi-pg" id="d-pg"><div class="mi-pg-l"><button type="button" class="mi-pg-row" data-id="LN-1042" data-name="CV Maju Jaya" data-amt="Rp 50.000.000" data-rate="12.5%" data-tenor="6 mo" data-grade="B"><span><b>CV Maju Jaya</b><span class="k">LN-1042</span></span><b class="num">Rp 50.000.000</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="mi-pg-row" data-id="LN-1043" data-name="Toko Sinar" data-amt="Rp 25.000.000" data-rate="14.0%" data-tenor="12 mo" data-grade="C"><span><b>Toko Sinar</b><span class="k">LN-1043</span></span><b class="num">Rp 25.000.000</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="mi-pg-row" data-id="LN-1044" data-name="PT Karya Tani" data-amt="Rp 80.000.000" data-rate="11.2%" data-tenor="3 mo" data-grade="A"><span><b>PT Karya Tani</b><span class="k">LN-1044</span></span><b class="num">Rp 80.000.000</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="mi-pg-d" inert><div class="mi-pg-h"><button type="button" class="mi-pg-b" id="d-pgb" aria-label="Back to the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b id="d-pgn" tabindex="-1">CV Maju Jaya</b></div><b class="big num" id="d-pga">Rp 50.000.000</b><dl class="mi-pg-f"><div><dt>Rate</dt><dd id="d-pgr">12.5%</dd></div><div><dt>Tenor</dt><dd id="d-pgt">6 mo</dd></div><div><dt>Grade</dt><dd id="d-pgg">B</dd></div></dl></div></div>`,
+  css:`.mi-pg{display:grid;width:min(340px,100%);overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.mi-pg-l,.mi-pg-d{grid-area:1/1;transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out),filter var(--dur-base) var(--ease-out),visibility 0s}
+.mi-pg-d{padding:6px 16px 16px;opacity:0;visibility:hidden;transform:translateX(24px);filter:blur(8px);transition:opacity var(--dur-fast) var(--ease-in),transform var(--dur-fast) var(--ease-in),filter var(--dur-fast) var(--ease-in),visibility 0s linear var(--dur-fast)}
+.mi-pg.is-detail .mi-pg-l{opacity:0;visibility:hidden;transform:translateX(-24px);filter:blur(8px);transition:opacity var(--dur-base) var(--ease-in),transform var(--dur-base) var(--ease-in),filter var(--dur-base) var(--ease-in),visibility 0s linear var(--dur-base)}
+.mi-pg.is-detail .mi-pg-d{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out),filter var(--dur-slow) var(--ease-out),visibility 0s}
+.mi-pg-row{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:center;gap:8px;width:100%;min-height:60px;padding:8px 12px 8px 16px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.mi-pg-row:last-child{border-bottom:0}
+.mi-pg-row b{font-weight:500}
+.mi-pg-row span,.mi-pg-row span b{display:block}
+.mi-pg svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.mi-pg-row:hover,.mi-pg-b:hover{background:var(--well)}}
+.mi-pg-row:focus-visible,.mi-pg-b:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mi-pg-h{display:flex;align-items:center;gap:4px;margin:0 0 6px -12px}
+.mi-pg-h b{font-weight:500;outline:0}
+.mi-pg-b{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.mi-pg-f{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px;margin:12px 0 0;font-size:15px}
+.mi-pg-f dt{margin:0;color:var(--muted);font-size:13px}
+.mi-pg-f dd{margin:0}
+@media (prefers-reduced-motion:reduce){.mi-pg-l,.mi-pg-d,.mi-pg.is-detail .mi-pg-l,.mi-pg.is-detail .mi-pg-d{transform:none;filter:none;transition:none}}`
+},
+{
   id:"inline-validation", cat:"Forms", name:"Inline validation",
   use:"Fields with a format rule: NIK, phone, email, account number.",
   avoid:"Validating on every keystroke. For live checks while typing, use Validate when typing stops.",

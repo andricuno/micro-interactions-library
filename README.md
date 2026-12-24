@@ -35,6 +35,9 @@ Most micro-interaction collections give you the animation. This one also gives y
 | [Accordion expand](interactions/accordion/) | Enter and exit | FAQs, fee breakdowns, optional detail under a summary. |
 | [Confirmation dialog](interactions/confirmation-dialog/) | Enter and exit | Destructive or costly actions: cancel funding, withdraw all, delete account. |
 | [Info tooltip](interactions/info-tooltip/) | Enter and exit | Short explanations next to terms and numbers: platform fee, effective rate, loan grade. |
+| [Traveling tooltip](interactions/tooltip-group/) | Enter and exit | A row of icon buttons on desktop where people compare several names in a row: a toolbar, table actions, a text editor. |
+| [Photo zoom](interactions/photo-zoom/) | Enter and exit | Small photos people need to check up close: a transfer proof, a KTP photo, a picture of the goods. |
+| [Blurred page slide](interactions/page-slide/) | Enter and exit | Going one level deeper and back: a loan list to a loan, a transaction to its receipt, settings to one setting. |
 | [Inline validation](interactions/inline-validation/) | Forms | Fields with a format rule: NIK, phone, email, account number. |
 | [Floating label](interactions/floating-label/) | Forms | Dense forms where space is tight but labels must stay visible. |
 | [Validate when typing stops](interactions/validate-on-pause/) | Forms | Checks people want before moving on: bank account name lookup, referral code, NIK already registered. |
